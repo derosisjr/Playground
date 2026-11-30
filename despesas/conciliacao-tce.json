@@ -147,6 +147,13 @@
    "obtido_em": "2026-11-05",
    "pago": 454363307.85,
    "registros": 11449
+  },
+  "2026-10": {
+   "empenhado": 216733404.62,
+   "liquidado": 477260136.77,
+   "obtido_em": "2026-11-30",
+   "pago": 477688771.61,
+   "registros": 12111
   }
  },
  "municipio": "santos",
