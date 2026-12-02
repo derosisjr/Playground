@@ -2524,6 +2524,8 @@ function ligarOrdenacao() {
 const DET_LABELS = {
   data: "Data", fase: "Fase", especie: "Espécie", unidade_gestora: "Unidade gestora", tipo: "Tipo",
   nome_favorecido: "Favorecido", documento_favorecido: "CPF/CNPJ",
+  // histórico do empenho: vem da consulta web do portal (a API não traz) — export.historicos_portal
+  historico: "Histórico",
   funcao: "Função / área", subfuncao: "Subfunção", programa: "Programa",
   elemento_despesa: "Elemento de despesa", fonte_recurso: "Fonte de recurso",
   grupo_despesa: "Grupo de despesa", empenho: "Nº empenho", documento: "Nº documento",
@@ -2539,13 +2541,13 @@ const DET_NUM = new Set(["empenhado", "liquidado", "pago"]);  // colunas de valo
 const VISOES = {
   exe: { rotulo: "Execução dos empenhos", filtros: ["tipo", "unidade_gestora", "funcao", "subfuncao", "programa",
            "elemento_despesa", "fonte_recurso", "grupo_despesa"],
-         cols: ["data", "nome_favorecido", "unidade_gestora", "funcao", "elemento_despesa", "empenho",
+         cols: ["data", "nome_favorecido", "historico", "funcao", "elemento_despesa", "empenho",
                 "empenhado", "liquidado", "pago"],
          somente: [] },
   mov: { rotulo: "Movimentação no período", filtros: ["fase", "especie", "tipo", "unidade_gestora", "funcao",
            "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa"],
-         cols: ["data", "fase", "especie", "nome_favorecido", "unidade_gestora", "elemento_despesa", "empenho",
-                "documento", "empenhado", "liquidado", "pago"],
+         cols: ["data", "fase", "nome_favorecido", "historico", "elemento_despesa", "empenho",
+                "empenhado", "liquidado", "pago"],
          somente: ["fase", "especie", "documento", "periodo_empenho"] },
 };
 let detVisao = "exe";
@@ -2582,9 +2584,11 @@ let detSort = { col: "pago", dir: "desc" };
 let detPagina = 1;
 let detMetrica = "pago";      // métrica ativa (padrão SIGA): governa destaque/ordenação/faixa
 let detGrupo = "";            // "" = tabela plana; senão, coluna de agrupamento
+// chave "_v2" (2026-12): a escolha guardada antes do Histórico existir esconderia a coluna nova
+const DET_COLS_CHAVE = "despesas_det_cols_v2";
 let detVisiveis = (() => {    // colunas exibidas (gerenciador + localStorage)
   try {
-    const s = JSON.parse(localStorage.getItem("despesas_det_cols"));
+    const s = JSON.parse(localStorage.getItem(DET_COLS_CHAVE));
     if (Array.isArray(s) && s.length) return s;
   } catch (e) { /* primeira visita */ }
   return DET_COLS_PADRAO.slice();
@@ -2823,14 +2827,14 @@ function ligarColunas() {
     const marcadas = [...caixa.querySelectorAll("input:checked")].map(x => x.value);
     if (!marcadas.length) { ch.checked = true; Comum.toast("Mantenha ao menos uma coluna."); return; }
     detVisiveis = colunasDisponiveis().filter(c => marcadas.includes(c));  // ordem canônica
-    try { localStorage.setItem("despesas_det_cols", JSON.stringify(detVisiveis)); } catch (e) {}
+    try { localStorage.setItem(DET_COLS_CHAVE, JSON.stringify(detVisiveis)); } catch (e) {}
     montarCabecalho();
     renderDetTabela();
     sincronizarURL();
   }));
   document.getElementById("det-cols-reset").addEventListener("click", () => {
     detVisiveis = VISOES[detVisao].cols.slice();
-    try { localStorage.removeItem("despesas_det_cols"); } catch (e) {}
+    try { localStorage.removeItem(DET_COLS_CHAVE); } catch (e) {}
     ligarColunas(); montarCabecalho(); renderDetTabela(); sincronizarURL();
   });
 }
@@ -3004,7 +3008,7 @@ function montarCabecalho() {
     const seta = ordenada ? (detSort.dir === "asc" ? " ▲" : " ▼") : "";
     const aria = ordenada ? ` aria-sort="${detSort.dir === "asc" ? "ascending" : "descending"}"` : "";
     const destaque = c === detMetrica ? " met-ativa" : "";
-    const cls = ` class="${DET_NUM.has(c) ? "r" : ""}${destaque}"`;
+    const cls = ` class="c-${c}${DET_NUM.has(c) ? " r" : ""}${destaque}"`;
     // sem aria-label no <th>: ele substituía o nome da coluna ao ler cada célula;
     // a dica de ordenação vai no title
     return `<th data-col="${c}"${cls}${aria} tabindex="0" role="columnheader" ` +
@@ -3141,19 +3145,113 @@ function renderDetTabela() {
     });
   });
   renderRodapeTabela(totalPag, `${detFiltradas.length.toLocaleString("pt-BR")} linha(s)`);
+  ajustarColunas();
 }
 
+// Só exibição (a busca, a ordenação, a ficha e o CSV usam o valor da origem): data curta,
+// nome curto da unidade gestora e elemento/fonte/grupo sem o código numérico na frente.
+const UG_PADRAO = "PREFEITURA MUNICIPAL DE SANTOS";
+const UG_CURTA = [[/^PREFEITURA/, "Prefeitura"], [/^CAIXA DE ASSIST/, "Caixa de Assistência"],
+  [/^INSTITUTO DE PREVID/, "Inst. de Previdência"], [/ARQUIVO E MEM/, "Fund. Arquivo e Memória"],
+  [/PRO-?ESPORTE/, "Fund. Pró-Esporte"], [/PARQUE TECNOL/, "Parque Tecnológico"]];
+const ugCurta = (v) => (UG_CURTA.find(([re]) => re.test(v || "")) || [0, v || ""])[1];
+const dataCurta = (v) => /^\d{4}-\d\d-\d\d$/.test(v || "") ? `${v.slice(8)}/${v.slice(5, 7)}/${v.slice(2, 4)}` : (v || "");
+const semCodigo = (v) => (v || "").replace(/^[\d.\-]+\s+-\s+/, "");   // "33903007000 - GÊNEROS…" → "GÊNEROS…"
+const DET_SEM_CODIGO = new Set(["elemento_despesa", "fonte_recurso", "grupo_despesa"]);
+const DET_CURTAS = new Set(["data", "empenho", "documento", "periodo_empenho", "documento_favorecido"]);  // nunca quebram
+
 function celulaDet(r, c) {
-  const v = r[detCampos.indexOf(c)];
+  const val = (k) => r[detCampos.indexOf(k)];
+  const v = val(c), rot = DET_LABELS[c];
   const destaque = c === detMetrica ? " met-ativa" : "";
   if (DET_NUM.has(c)) {
-    if (v == null) return `<td class="r${destaque}" data-label="${DET_LABELS[c]}" style="color:var(--muted)">—</td>`;
-    return `<td class="r num${v < 0 ? " neg" : ""}${destaque}" data-label="${DET_LABELS[c]}">${brlc(v)}</td>`;
+    if (v == null) return `<td class="r c-${c}${destaque}" data-label="${rot}" style="color:var(--muted)">—</td>`;
+    // "R$" num span: fica nos cartões do celular e some na tabela (o cabeçalho já diz o que é)
+    // (o <span> de fora mantém "R$" e número juntos no cartão, que distribui os filhos da célula)
+    return `<td class="r num c-${c}${v < 0 ? " neg" : ""}${destaque}" data-label="${rot}" title="${brlc(v)}"><span>` +
+           brlc(v).replace(/R\$\s*/, '<span class="rs">R$ </span>') + "</span></td>";
   }
-  if (c === "fase") return `<td data-label="${DET_LABELS[c]}">${esc(FASE_LABEL[v] || v || "")}</td>`;
-  if (c === "periodo_empenho" && v) return `<td data-label="${DET_LABELS[c]}">${MESES[v % 100]}/${Math.floor(v / 100)}</td>`;
-  return `<td data-label="${DET_LABELS[c]}" title="${esc(v ?? "")}">${esc(v ?? "")}</td>`;
+  let html;
+  if (c === "data") html = esc(dataCurta(v));
+  else if (c === "fase") {
+    html = esc(FASE_LABEL[v] || v || "");
+    const e = val("especie");          // reforço/anulação como etiqueta quando a coluna Espécie está desligada
+    if (!detVisiveis.includes("especie") && e && e !== "Original")
+      html += ` <span class="det-tag${e === "Anulação" ? " anul" : ""}">${esc(e)}</span>`;
+  } else if (c === "periodo_empenho" && v) html = `${MESES[v % 100]}/${Math.floor(v / 100)}`;
+  else if (c === "nome_favorecido") {
+    html = esc(v ?? "");
+    const ug = val("unidade_gestora");  // a unidade gestora só aparece quando não é a Prefeitura
+    if (!detVisiveis.includes("unidade_gestora") && ug && ug !== UG_PADRAO)
+      html += ` <span class="det-tag">${esc(ugCurta(ug))}</span>`;
+  } else if (c === "unidade_gestora") html = esc(ugCurta(v));
+  else if (DET_SEM_CODIGO.has(c)) html = esc(semCodigo(v));
+  else html = esc(v ?? "");
+  return `<td class="c-${c}${destaque}" data-label="${rot}" title="${esc(v ?? "")}">` +
+         `<div class="cel${DET_CURTAS.has(c) ? " curta" : ""}">${html}</div></td>`;
 }
+
+// Largura das colunas (2026-12): as curtas são fixas, as de valor são medidas na página
+// corrente e as de texto dividem o que sobra por peso. A tabela usa a largura da JANELA (até
+// DET_LARGURA_MAX), não só a faixa de 1.140 px do resto da página. Se as mínimas não cabem
+// (muitas colunas ligadas), fica com as mínimas e a caixa rola para o lado (.rola).
+const DET_LARGURA_MAX = 1760;
+const DET_COL_FIXA = { data: 88, fase: 96, especie: 84, empenho: 120, documento: 120, periodo_empenho: 92,
+                       documento_favorecido: 150, tipo: 150 };
+const DET_COL_FLEX = { nome_favorecido: [190, 2.2], historico: [250, 4], unidade_gestora: [110, 1],   // [mínima, peso]
+                       funcao: [120, 1.2], subfuncao: [130, 1.3], programa: [140, 1.5],
+                       elemento_despesa: [150, 1.9], fonte_recurso: [130, 1.4], grupo_despesa: [130, 1.4] };
+let detLapis = null, detAjusteT = 0;
+
+function ajustarColunas() {
+  const caixa = document.querySelector(".det-scroll"), tab = document.getElementById("det-tabela");
+  if (!caixa || !tab) return;
+  tab.querySelector("colgroup")?.remove();
+  caixa.classList.remove("rola");
+  caixa.style.width = caixa.style.marginLeft = tab.style.width = "";
+  if (window.innerWidth <= 640 || !detVisiveis.length) return;      // celular: cartões
+  const pai = caixa.parentElement.getBoundingClientRect();
+  if (!pai.width) return;                                            // aba oculta: o observador chama de novo
+  const disp = Math.max(pai.width, Math.min(document.documentElement.clientWidth - 32, DET_LARGURA_MAX));
+  caixa.style.width = disp + "px";
+  caixa.style.marginLeft = ((pai.width - disp) / 2) + "px";
+  caixa.style.setProperty("--det-topo", (document.querySelector("nav.topnav")?.offsetHeight || 0) + "px");
+  detLapis = detLapis || document.createElement("canvas").getContext("2d");
+  const tdNum = tab.querySelector("td.num");
+  detLapis.font = tdNum ? getComputedStyle(tdNum).font : '600 12.5px "IBM Plex Mono", monospace';
+  const linhas = [...tab.querySelectorAll("tbody tr")];
+  const cols = detVisiveis.map((c, i) => {
+    if (DET_NUM.has(c)) {
+      let m = 0;
+      for (const tr of linhas) {
+        const td = tr.children[i];
+        if (td && td.colSpan === 1) m = Math.max(m, detLapis.measureText(td.textContent.replace("R$ ", "")).width);
+      }
+      return { fixa: Math.max(102, Math.ceil(m) + 22) };
+    }
+    if (DET_COL_FIXA[c]) return { fixa: DET_COL_FIXA[c] };
+    const [min, peso] = DET_COL_FLEX[c] || [130, 1.2];
+    return { min, peso };
+  });
+  const soma = (f) => cols.reduce((s, l) => s + (f(l) || 0), 0);
+  const pesos = soma(l => l.peso);
+  const sobra = disp - 2 - soma(l => l.fixa) - soma(l => l.min);     // 2 = borda da caixa
+  let larguras;
+  if (sobra >= 0) larguras = cols.map(l => l.fixa ?? Math.floor(l.min + sobra * l.peso / pesos));
+  else {
+    larguras = cols.map(l => l.fixa ?? l.min);
+    caixa.classList.add("rola");
+    tab.style.width = larguras.reduce((a, b) => a + b, 0) + "px";
+  }
+  const cg = document.createElement("colgroup");
+  cg.innerHTML = larguras.map(w => `<col style="width:${w}px">`).join("");
+  tab.prepend(cg);
+}
+// refaz quando a largura disponível muda: janela redimensionada ou aba que acabou de aparecer
+const agendarAjusteColunas = () => { clearTimeout(detAjusteT); detAjusteT = setTimeout(ajustarColunas, 60); };
+window.addEventListener("resize", agendarAjusteColunas);
+if (window.ResizeObserver && document.querySelector(".det-scroll"))
+  new ResizeObserver(agendarAjusteColunas).observe(document.querySelector(".det-scroll").parentElement);
 
 function renderDetGrupos() {
   const totalPag = Math.max(1, Math.ceil(detGrupos.length / DET_PAG_GRUPO));
@@ -3202,6 +3300,7 @@ function renderDetGrupos() {
     }));
   renderRodapeTabela(totalPag,
     `${detGrupos.length.toLocaleString("pt-BR")} grupo(s) · ${detFiltradas.length.toLocaleString("pt-BR")} linha(s)`);
+  ajustarColunas();
 }
 
 function renderRodapeTabela(totalPag, contagem) {
@@ -3274,9 +3373,10 @@ async function abrirFichaEmpenho(row, chaveURL) {
       "&nome=" + encodeURIComponent(v("nome_favorecido") || "");
 
   document.getElementById("emp-classif").innerHTML =
-    ["funcao", "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa", "data"]
+    ["historico", "funcao", "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa", "data"]
       .filter(c => v(c))
-      .map(c => `<div class="emp-li"><dt>${DET_LABELS[c]}</dt><dd>${esc(v(c))}</dd></div>`).join("");
+      .map(c => `<div class="emp-li"${c === "historico" ? ' style="grid-column:1/-1"' : ""}>` +
+                `<dt>${DET_LABELS[c]}</dt><dd>${esc(v(c))}</dd></div>`).join("");
 
   document.getElementById("emp-triade").textContent =
     `Empenhado ${v("empenhado") == null ? "—" : brlc(v("empenhado"))} · ` +
