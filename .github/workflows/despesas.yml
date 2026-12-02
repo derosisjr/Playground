@@ -127,6 +127,15 @@ jobs:
       - name: Contratos, convênios, emendas e ordem cronológica (portal)
         run: python despesas/instrumentos.py || echo "::warning::instrumentos do portal indisponíveis — arquivos anteriores mantidos"
 
+      # Histórico dos empenhos: a API não traz o campo — vem do CSV da consulta web
+      # "Empenhos e Favorecidos" (entidade × mês; meses sem arquivo + os 3 mais recentes,
+      # ~80 s por mês). Entidade que falha mantém o bloco anterior; o export usa o que
+      # estiver no repo. Teto de tempo próprio: a gravação é atômica, cortar é seguro.
+      - name: Histórico dos empenhos (consulta web do portal)
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python despesas/empenhos_portal.py || echo "::warning::histórico dos empenhos indisponível — espelho anterior mantido"
+
       # Orçamento × execução por função (RREO Anexo 02, SICONFI) para a caixa do painel
       - name: Orçamento × execução (RREO)
         run: python despesas/orcamento.py || echo "::warning::RREO indisponível — orcamento.json anterior mantido"
@@ -146,7 +155,7 @@ jobs:
         uses: ./.github/actions/commitar
         with:
           # historico/ = alterações da origem, só-acréscimo (o SQLite do cache pode ser despejado)
-          caminhos: despesas-index.json despesas/dados despesas/arvore.json despesas/alertas-estado.json despesas/alertas-candidatos.json despesas/historico despesas/servico-divida.json despesas/conciliacao-tce.json despesas/instrumentos.json despesas/orcamento.json despesas/emendas.json despesas/contratos favorecidos
+          caminhos: despesas-index.json despesas/dados despesas/arvore.json despesas/alertas-estado.json despesas/alertas-candidatos.json despesas/historico despesas/servico-divida.json despesas/conciliacao-tce.json despesas/instrumentos.json despesas/orcamento.json despesas/emendas.json despesas/contratos despesas/empenhos-portal favorecidos
           mensagem: "chore: atualiza base de Despesas"
           sem-mudancas: "Sem mudancas na base."
 

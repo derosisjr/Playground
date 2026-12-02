@@ -200,9 +200,25 @@
         padding: 12px; width: 250px; box-shadow: 0 12px 30px rgba(7,17,31,.18); }
       .cols-caixa #det-cols-lista { display: grid; gap: 6px; margin-bottom: 10px;
         max-height: 300px; overflow: auto; }
-      /* cabeçalho fixo dentro do próprio contêiner de rolagem */
-      .det-scroll { max-height: 75vh; overflow: auto; }
-      .det-scroll thead th { position: sticky; top: 0; z-index: 5; }
+      /* Tabela do Detalhamento (2026-12): só a página rola. A caixa com rolagem própria (75vh)
+         prendia a roda do mouse e deixava a barra lateral no pé dela; a tabela pedia 2.046 px
+         numa faixa de 1.140. A largura de cada coluna é calculada em ajustarColunas()
+         (despesas-app.js): quando cabe, o cabeçalho gruda no topo da PÁGINA; quando não cabe
+         (.rola — muitas colunas ligadas ou janela com menos de ~1.260 px), a caixa volta a rolar
+         nos dois sentidos, com altura limitada à tela: assim a barra lateral fica sempre à mão
+         (no pé de uma tabela de 100 linhas ninguém a acharia), o cabeçalho gruda no topo da caixa
+         e o favorecido fica congelado. Até 640 px continuam os cartões. */
+      @media (min-width: 641px) {
+        .det-scroll { overflow: clip; }
+        .det-scroll.rola { overflow: auto; max-height: calc(100vh - var(--det-topo, 42px) - 24px); }
+        .det-scroll:not(.rola) thead th { position: sticky; top: var(--det-topo, 42px); z-index: 5; }
+        .det-scroll.rola thead th { position: sticky; top: 0; z-index: 5; }
+        .det-scroll.rola .c-nome_favorecido { position: sticky; left: 0; z-index: 4; }
+        .det-scroll.rola thead th.c-nome_favorecido { z-index: 6; }
+        .det-scroll.rola td.c-nome_favorecido { background: var(--card); }
+        /* divisa da coluna congelada: sem ela o texto que passa por baixo parece sujeira */
+        .det-scroll.rola .c-nome_favorecido { box-shadow: 2px 0 0 var(--line), 10px 0 12px -8px rgba(7,17,31,.35); }
+      }
       /* métrica ativa destacada + linhas clicáveis + grupos */
       #det-tabela th.met-ativa, #det-tabela td.met-ativa { background: rgba(201,168,76,.10); }
       #det-tabela thead th.met-ativa { background: var(--navy3); }
@@ -245,8 +261,44 @@
       .mes-chk:hover { border-color: var(--gold); }
       .mes-chk input { accent-color: var(--navy); }
       .mes-chk .mn { color: var(--muted); font-size: 11px; font-family: "IBM Plex Mono", monospace; margin-left: auto; }
-      #det-tabela { font-size: 13px; white-space: nowrap; }
-      #det-tabela td { white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+      #det-tabela { font-size: 13px; }
+      /* etiqueta ao lado do favorecido (unidade gestora ≠ Prefeitura) e da fase (reforço, anulação) */
+      .det-tag { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--line);
+        border-radius: 999px; font-size: 10.5px; line-height: 1.5; color: var(--muted); white-space: nowrap;
+        text-transform: uppercase; letter-spacing: .03em; vertical-align: 1px; }
+      .det-tag.anul { color: var(--red); border-color: currentColor; }
+      @media (min-width: 641px) {
+        #det-tabela { table-layout: fixed; }
+        #det-tabela th { padding: 10px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #det-tabela td { padding: 8px; overflow: hidden; }
+        #det-tabela th:first-child, #det-tabela td:first-child { padding-left: 14px; }
+        #det-tabela th:last-child, #det-tabela td:last-child { padding-right: 14px; }
+        #det-tabela tr.det-sub td:first-child { padding-left: 26px; }
+        #det-tabela td.num { font-size: 12.5px; }
+        /* texto longo em até 2 linhas — inteiro na dica (title) e na ficha do empenho */
+        #det-tabela .cel { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+          overflow: hidden; line-height: 1.38; overflow-wrap: anywhere; }
+        #det-tabela .cel.curta { display: block; white-space: nowrap; overflow-wrap: normal;
+          font-variant-numeric: tabular-nums; }
+        #det-tabela .rs { display: none; }   /* o "R$" de cada valor só aparece nos cartões do celular */
+      }
+      /* "deslize a tabela" só quando ela realmente rola para o lado */
+      .dica-scroll:has(+ .det-scroll:not(.rola)) { display: none; }
+      @media (min-width: 641px) { .dica-scroll:has(+ .det-scroll.rola) { display: block; } }
+      /* cartões do celular: texto longo (histórico) em até 3 linhas, inteiro na ficha */
+      @media (max-width: 640px) {
+        #det-tabela .cel { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+          overflow: hidden; min-width: 0; }
+      }
+      @media print {
+        .det-scroll { width: auto !important; margin-left: 0 !important; overflow: visible !important;
+          max-height: none !important; }
+        #det-tabela { table-layout: auto !important; width: 100% !important; font-size: 9.5px; }
+        #det-tabela col { width: auto !important; }
+        #det-tabela th, #det-tabela td { padding: 4px 5px !important; }
+        #det-tabela thead th { position: static !important; white-space: normal; }
+        #det-tabela td.num { font-size: 9px; }
+      }
       #det-tabela td.r { text-align: right; }
       #det-tabela td.neg { color: var(--red); }
       .rodape { color: var(--muted); font-size: 12px; margin-top: 20px; line-height: 1.5; }
@@ -893,6 +945,6 @@
       </div>
     </div>
 
-    <script defer src="./despesas-app.js?v=26"></script>
+    <script defer src="./despesas-app.js?v=28"></script>
   </body>
 </html>
