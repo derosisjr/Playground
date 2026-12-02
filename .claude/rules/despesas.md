@@ -405,7 +405,7 @@ posteriores ao último mês completo): no painel ficam tracejados e marcados com
 do ponto de anomalia e da média móvel; o card do ano mostra `resumo.yoy` (jan–mês de referência) e
 "Último mês completo" no Detalhamento = `resumo.mes_ref`; na retrospectiva saem da série, do
 total e do "mês mais leve". Os arquivos `dados/mov/` são decodificados por `decodificarParte`
-ao baixar (dicionário é por arquivo). Assets versionados: `despesas-app.js?v=28` (com `defer`),
+ao baixar (dicionário é por arquivo). Assets versionados: `despesas-app.js?v=29` (com `defer`),
 `retrospectiva-app.js?v=9`, `favorecido-app.js?v=12` (com `defer`), `comum.js?v=22`, `comum.css?v=12` (bump em todas as páginas ao
 mudar). Carga padrão =
 mandato (2025→ano corrente, `ANO_INICIAL=2025`). `.sqlite`/`.xlsx`/`.csv`, `_backup/`,
@@ -422,7 +422,23 @@ coluna em uma linha, até 320 px cada), dentro de uma caixa com rolagem própria
   com `<colgroup>`: colunas curtas fixas (`DET_COL_FIXA`: data 88, nº 120…), as de valor medidas
   em canvas na página corrente (mín. 102) e as de texto dividem o resto por peso
   (`DET_COL_FLEX`: [mínima, peso] — histórico 4, favorecido 2,2, elemento 1,9…).
-- **Cabe** (colunas padrão a partir de ~1.260 px de janela): `overflow: clip` (não cria contêiner
+- **Janela estreita, colunas padrão** (correção de 2026-12-02, depois do "aqui continua
+  precisando da barra" do usuário): a 1ª versão só cabia de 1.366 px para cima — com 1.280 px
+  úteis (1920 a 150%) e valores de centenas de milhões (jan/2026: colunas de valor com 127 px),
+  ou com 1.152 px ou menos em qualquer mês, a barra lateral voltava. O teste original media sem
+  descontar os 17 px da barra vertical (o Chromium de teste não a desenha) e num mês de valores
+  pequenos. Agora as mínimas são mais justas (data 84, nº 112, favorecido 170, histórico 220,
+  função 108, elemento 130, valor ≥ 96) e, se ainda não couber e o usuário NÃO escolheu colunas,
+  saem da tabela na ordem de `DET_SAIDA` — função, nº empenho, elemento, liquidado, empenhado
+  (a métrica ativa nunca sai; a classe `.oculta` esconde th/td, o `<colgroup>` só tem as
+  exibidas) —, com o aviso `#det-nota-cols` ("Para caber nesta janela, ficaram fora da tabela:
+  … — estão na ficha e no CSV") e o botão **"Mostrar todas as colunas"** (`detTodasColunas`:
+  volta o `.rola`; "Ajustar à janela" desfaz). Último recurso (movimentação entre 641 e ~700 px):
+  as colunas de texto encolhem até 70% da mínima (`DET_APERTO_MIN`). Colunas escolhidas pelo
+  usuário nunca são tiradas: aí vale o `.rola`. Na impressão vão todas. **Medir sempre com a
+  largura da janela menos 17 px e com jan/2026** (script de larguras: 1920, 1536, 1366, 1280,
+  1152, 1093, 1024, 900, 768 e 660 px, nas duas visões — nenhuma com barra lateral).
+- **Cabe** (colunas padrão a partir de ~1.260 px de janela, com todas as 9 colunas): `overflow: clip` (não cria contêiner
   de rolagem — é o que deixa o `sticky` funcionar), só a página rola e o cabeçalho gruda sob a
   `nav.topnav` (`--det-topo`). **Não cabe** (`.rola`: muitas colunas ligadas ou janela estreita):
   larguras mínimas, caixa com `overflow: auto` e altura limitada à tela (a barra lateral fica à

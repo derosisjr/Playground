@@ -3193,22 +3193,34 @@ function celulaDet(r, c) {
 
 // Largura das colunas (2026-12): as curtas são fixas, as de valor são medidas na página
 // corrente e as de texto dividem o que sobra por peso. A tabela usa a largura da JANELA (até
-// DET_LARGURA_MAX), não só a faixa de 1.140 px do resto da página. Se as mínimas não cabem
-// (muitas colunas ligadas), fica com as mínimas e a caixa rola para o lado (.rola).
+// DET_LARGURA_MAX), não só a faixa de 1.140 px do resto da página.
+// Quando as larguras mínimas não cabem:
+//  - colunas PADRÃO da visão (o usuário não escolheu colunas): saem da tabela, na ordem de
+//    DET_SAIDA, as que a ficha do empenho já mostra — e um aviso diz quais, com "Mostrar todas".
+//    Medido em 2026-12: com 1.280 px úteis (1920 a 150%) e valores de centenas de milhões, ou
+//    com 1.152 px ou menos em qualquer mês, a barra lateral voltava.
+//  - colunas escolhidas pelo usuário, ou "Mostrar todas": mínimas + rolagem lateral (.rola).
 const DET_LARGURA_MAX = 1760;
-const DET_COL_FIXA = { data: 88, fase: 96, especie: 84, empenho: 120, documento: 120, periodo_empenho: 92,
+const DET_COL_FIXA = { data: 84, fase: 96, especie: 84, empenho: 112, documento: 112, periodo_empenho: 92,
                        documento_favorecido: 150, tipo: 150 };
-const DET_COL_FLEX = { nome_favorecido: [190, 2.2], historico: [250, 4], unidade_gestora: [110, 1],   // [mínima, peso]
-                       funcao: [120, 1.2], subfuncao: [130, 1.3], programa: [140, 1.5],
-                       elemento_despesa: [150, 1.9], fonte_recurso: [130, 1.4], grupo_despesa: [130, 1.4] };
+const DET_COL_FLEX = { nome_favorecido: [170, 2.2], historico: [220, 4], unidade_gestora: [110, 1],   // [mínima, peso]
+                       funcao: [108, 1.2], subfuncao: [130, 1.3], programa: [140, 1.5],
+                       elemento_despesa: [130, 1.9], fonte_recurso: [130, 1.4], grupo_despesa: [130, 1.4] };
+// ordem de saída na janela estreita; a métrica ativa (detMetrica) nunca sai
+const DET_SAIDA = ["funcao", "empenho", "elemento_despesa", "liquidado", "empenhado", "pago"];
 let detLapis = null, detAjusteT = 0;
+let detTodasColunas = false;    // "Mostrar todas as colunas": aceita a rolagem lateral nesta sessão
+const DET_APERTO_MIN = 0.7;     // quanto as colunas de texto podem encolher abaixo da mínima
 
 function ajustarColunas() {
   const caixa = document.querySelector(".det-scroll"), tab = document.getElementById("det-tabela");
   if (!caixa || !tab) return;
+  const nota = document.getElementById("det-nota-cols");
   tab.querySelector("colgroup")?.remove();
+  tab.querySelectorAll(".oculta").forEach(e => e.classList.remove("oculta"));
   caixa.classList.remove("rola");
   caixa.style.width = caixa.style.marginLeft = tab.style.width = "";
+  if (nota) nota.hidden = true;
   if (window.innerWidth <= 640 || !detVisiveis.length) return;      // celular: cartões
   const pai = caixa.parentElement.getBoundingClientRect();
   if (!pai.width) return;                                            // aba oculta: o observador chama de novo
@@ -3220,22 +3232,41 @@ function ajustarColunas() {
   const tdNum = tab.querySelector("td.num");
   detLapis.font = tdNum ? getComputedStyle(tdNum).font : '600 12.5px "IBM Plex Mono", monospace';
   const linhas = [...tab.querySelectorAll("tbody tr")];
-  const cols = detVisiveis.map((c, i) => {
+  const medida = {};                                                 // coluna → {fixa} | {min, peso}
+  detVisiveis.forEach((c, i) => {
     if (DET_NUM.has(c)) {
       let m = 0;
       for (const tr of linhas) {
         const td = tr.children[i];
         if (td && td.colSpan === 1) m = Math.max(m, detLapis.measureText(td.textContent.replace("R$ ", "")).width);
       }
-      return { fixa: Math.max(102, Math.ceil(m) + 22) };
-    }
-    if (DET_COL_FIXA[c]) return { fixa: DET_COL_FIXA[c] };
-    const [min, peso] = DET_COL_FLEX[c] || [130, 1.2];
-    return { min, peso };
+      medida[c] = { fixa: Math.max(96, Math.ceil(m) + 22) };
+    } else if (DET_COL_FIXA[c]) medida[c] = { fixa: DET_COL_FIXA[c] };
+    else { const [min, peso] = DET_COL_FLEX[c] || [130, 1.2]; medida[c] = { min, peso }; }
   });
+  // 2 = borda da caixa. `aperto` < 1 encolhe as mínimas das colunas de texto (último recurso)
+  const cabe = (cols, aperto = 1) =>
+    cols.reduce((s, c) => s + (medida[c].fixa ?? medida[c].min * aperto), 0) <= disp - 2;
+  // janela estreita com as colunas padrão: tira colunas em vez de devolver a barra lateral
+  const padrao = detVisiveis.join(",") === VISOES[detVisao].cols.join(",");
+  let exibidas = detVisiveis.slice(), aperto = 1;
+  if (!cabe(exibidas) && padrao && !detTodasColunas) {
+    for (const c of DET_SAIDA) {
+      if (c === detMetrica || !exibidas.includes(c)) continue;
+      exibidas = exibidas.filter(x => x !== c);
+      if (cabe(exibidas)) break;
+    }
+    // movimentação entre 641 e ~700 px: nem sem as 4 colunas cabe — encolhe o texto até 70%
+    if (!cabe(exibidas) && cabe(exibidas, DET_APERTO_MIN)) aperto = DET_APERTO_MIN;
+    else if (!cabe(exibidas)) exibidas = detVisiveis.slice();        // nem assim: todas, com rolagem
+  }
+  const ocultas = detVisiveis.filter(c => !exibidas.includes(c));
+  for (const c of ocultas) tab.querySelectorAll(".c-" + c).forEach(e => e.classList.add("oculta"));
+  const cols = exibidas.map(c => medida[c].fixa != null ? medida[c]
+    : { min: Math.floor(medida[c].min * aperto), peso: medida[c].peso });
   const soma = (f) => cols.reduce((s, l) => s + (f(l) || 0), 0);
   const pesos = soma(l => l.peso);
-  const sobra = disp - 2 - soma(l => l.fixa) - soma(l => l.min);     // 2 = borda da caixa
+  const sobra = disp - 2 - soma(l => l.fixa) - soma(l => l.min);
   let larguras;
   if (sobra >= 0) larguras = cols.map(l => l.fixa ?? Math.floor(l.min + sobra * l.peso / pesos));
   else {
@@ -3246,6 +3277,21 @@ function ajustarColunas() {
   const cg = document.createElement("colgroup");
   cg.innerHTML = larguras.map(w => `<col style="width:${w}px">`).join("");
   tab.prepend(cg);
+  if (!nota) return;
+  if (ocultas.length) {            // nunca tira coluna em silêncio: diz quais e como vê-las
+    const nomes = ocultas.map(c => DET_LABELS[c]);
+    const lista = nomes.length > 1 ? nomes.slice(0, -1).join(", ") + " e " + nomes[nomes.length - 1] : nomes[0];
+    nota.innerHTML = `Para caber nesta janela, ${nomes.length > 1 ? "ficaram" : "ficou"} fora da tabela: ` +
+      `<strong>${esc(lista)}</strong> — ${nomes.length > 1 ? "estão" : "está"} na ficha (clique na linha) e no CSV. ` +
+      `<button type="button" class="det-nota-btn">Mostrar todas as colunas</button>`;
+    nota.hidden = false;
+    nota.querySelector("button").addEventListener("click", () => { detTodasColunas = true; ajustarColunas(); });
+  } else if (detTodasColunas && padrao && caixa.classList.contains("rola")) {
+    nota.innerHTML = `Mostrando todas as colunas, com rolagem lateral. ` +
+      `<button type="button" class="det-nota-btn">Ajustar à janela</button>`;
+    nota.hidden = false;
+    nota.querySelector("button").addEventListener("click", () => { detTodasColunas = false; ajustarColunas(); });
+  }
 }
 // refaz quando a largura disponível muda: janela redimensionada ou aba que acabou de aparecer
 const agendarAjusteColunas = () => { clearTimeout(detAjusteT); detAjusteT = setTimeout(ajustarColunas, 60); };

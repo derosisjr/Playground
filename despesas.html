@@ -281,7 +281,15 @@
         #det-tabela .cel.curta { display: block; white-space: nowrap; overflow-wrap: normal;
           font-variant-numeric: tabular-nums; }
         #det-tabela .rs { display: none; }   /* o "R$" de cada valor só aparece nos cartões do celular */
+        /* janela estreita: coluna que saiu da tabela para não voltar a barra lateral (ajustarColunas) */
+        #det-tabela .oculta { display: none; }
       }
+      .det-nota-cols { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0 2px 8px; }
+      .det-nota-cols[hidden] { display: none; }
+      .det-nota-cols strong { color: var(--ink); font-weight: 600; }
+      .det-nota-btn { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; margin-left: 4px;
+        text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+      .det-nota-btn:hover, .det-nota-btn:focus-visible { color: var(--gold); }
       /* "deslize a tabela" só quando ela realmente rola para o lado */
       .dica-scroll:has(+ .det-scroll:not(.rola)) { display: none; }
       @media (min-width: 641px) { .dica-scroll:has(+ .det-scroll.rola) { display: block; } }
@@ -298,6 +306,8 @@
         #det-tabela th, #det-tabela td { padding: 4px 5px !important; }
         #det-tabela thead th { position: static !important; white-space: normal; }
         #det-tabela td.num { font-size: 9px; }
+        #det-tabela th.oculta, #det-tabela td.oculta { display: table-cell !important; }   /* no papel vão todas */
+        .det-nota-cols { display: none !important; }
       }
       #det-tabela td.r { text-align: right; }
       #det-tabela td.neg { color: var(--red); }
@@ -870,6 +880,7 @@
             <span class="contagem" id="det-contagem" aria-live="polite">—</span>
             <span class="contagem" id="det-soma"></span>
           </div>
+          <p class="det-nota-cols" id="det-nota-cols" role="status" hidden></p>
           <p class="dica-scroll" aria-hidden="true">→ deslize a tabela para ver todas as colunas</p>
           <div class="tabela-wrap det-scroll">
             <table id="det-tabela">
@@ -945,6 +956,6 @@
       </div>
     </div>
 
-    <script defer src="./despesas-app.js?v=28"></script>
+    <script defer src="./despesas-app.js?v=29"></script>
   </body>
 </html>
