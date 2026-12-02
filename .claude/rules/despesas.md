@@ -29,7 +29,7 @@ na classificação das linhas (abaixo).
 **A API devolve misturada a entidade-demo da plataforma Portal TP** ("PREFEITURA MUNICIPAL
 DEMONSTRAÇÃO", dados de um município de Rondônia — R$ 696 mi em 2025 detectados no levantamento de
 2026-07): o crawler descarta na coleta (`UG_EXCLUIR="DEMONSTRA"`) e **expurga do cache** a cada
-execução (`expurgar_demo()` em `abrir_db`). **A origem muda a largura dos códigos sem aviso**: desde 2026-09-30 os nºs de empenho/liquidação/pagamento vêm com 8 dígitos e, desde 2026-08, o `grupo_despesa` com 11 — `normalizar()` devolve tudo à largura histórica (`numero_documento`, `codigo_grupo`), senão o casamento `UG|nº` por texto exato quebra (72% de "não localizado" em out/2026). `verificar.py` falha se um mês passar de 25% do pago sem empenho localizado. **A API NÃO expõe unidade orçamentária (secretaria)** (nem `json_programa_acao`: só as 7 entidades — ver "Outras operações"); o
+execução (`expurgar_demo()` em `abrir_db`). **A origem muda a largura dos códigos sem aviso**: desde 2026-09-30 os nºs de empenho/liquidação/pagamento vêm com 8 dígitos e, desde 2026-08, o `grupo_despesa` com 11 — `normalizar()` devolve tudo à largura histórica (`numero_documento`, `codigo_grupo`), senão o casamento `UG|nº` por texto exato quebra (72% de "não localizado" em out/2026). `verificar.py` falha se um mês passar de 25% do pago sem empenho localizado. **A API NÃO expõe unidade orçamentária (secretaria)** (a grade da consulta web expõe — ver "Histórico dos empenhos"; nem `json_programa_acao`: só as 7 entidades — ver "Outras operações"); o
 único campo de unidade é `unidade_gestora` (a entidade: Prefeitura, CAPEP, IPS, fundações). O recorte
 por órgão usa **`funcao`** como proxy de área/secretaria.
 
@@ -273,6 +273,64 @@ O `transparencia.asmx` tem **88 operações** (WSDL); a base usa 3. Conferido em
   `teto` (o eixo alcança a linha de referência). Ids das emendas com prefixo `emd-` (`em-resumo` é
   o "Em resumo").
 
+## Histórico dos empenhos — espelho da consulta web (2026-12)
+
+**A API não traz o histórico do empenho** (o texto livre do que foi contratado). Conferido em
+2026-12-02: `json_empenhos`/`json_liquidacoes`/`json_pagamentos` devolvem só os campos que o
+crawler já guarda (nada é descartado) e nenhuma outra operação de despesa do `transparencia.asmx`
+tem o campo; a página "Dados Abertos" da consulta aponta para o mesmo `json_empenhos`. O histórico
+só existe na **grade da consulta web** `consultas/despesas/empenhos.aspx` (ASP.NET WebForms +
+DevExpress), que tem ainda **processo, procedimento licitatório e unidade orçamentária (a
+secretaria)** — três colunas que a API também não tem.
+- **`despesas/empenhos_portal.py`** reproduz o navegador só com `requests`: GET → POST "Aplicar"
+  (entidade + datas, com `__VIEWSTATE`/`__EVENTVALIDATION`) → POST do item `.csv` do menu da grade
+  (`__EVENTTARGET=…grdData`, `__EVENTARGUMENT=7|TOOLBAR0|`, estado da grade com `keys` +
+  `callbackState` lidos da página e `toolbar: {"clicked":[0,"2i4"]}`). **Uma entidade e um mês por
+  vez**: o ano inteiro estoura o portal (504 em 110 s) e "Todas as Entidades" não traz a coluna da
+  entidade (o nº do empenho se repete entre elas). ~80 s por mês (Prefeitura ~25 s). Os ids das
+  entidades vêm da própria página; `ENTIDADES` mapeia o nome da caixa de seleção → `unidade_gestora`
+  da API (entidade desconhecida é avisada e pulada).
+- **Validação**: o cabeçalho do relatório tem de repetir a entidade e o período pedidos (campo de
+  data mascarado já devolveu "01/01/1020" num teste manual), as colunas esperadas têm de existir e
+  o nº de linhas tem de ser o `itemCount` que a grade anunciou; senão `RespostaInesperada` e o
+  bloco anterior da entidade é mantido.
+- **A grade mistura a entidade-demonstração dentro de "Prefeitura Municipal de Santos"** (Porto
+  Velho/RO — a mesma que a API rotula "PREFEITURA MUNICIPAL DEMONSTRAÇÃO"), sem coluna que a
+  distinga: **6.760 documentos de jan a out/2025** (R$ 77 mi só em abr/2025; em jan/2025 os 207
+  documentos da "Prefeitura" na grade são TODOS de Porto Velho). Por isso o espelho só guarda a
+  linha com par na API da mesma unidade gestora — `so_da_api()`, por (nº, data, valor), uma por
+  documento da API; conferido em jan, abr e out/2025: o que sobra é exatamente a demonstração. Sem
+  a API do mês o bloco anterior é mantido. É a consulta pública da Prefeitura exibindo despesa de
+  outro município como sua — reforça o requerimento pendente sobre a contaminação.
+- **Espelho** `despesas/empenhos-portal/AAAA-MM.json` (versionado, entrada do export como
+  `contratos/`; ~0,7 MB/mês, 17,6 MB nos 24 meses da carga de 2026-12-02): `{"versao":1,"ano","mes","campos":["data","empenho","valor",
+  "historico","processo","procedimento","unidade_orcamentaria"],"entidades":{<unidade_gestora>:
+  [[…]]}}` — **uma linha por DOCUMENTO** (original, reforço, anulação: cada um tem o seu texto, ex.
+  "cancelamento para correção de saldo…"), nº na largura da base (`numero_documento`), anulação com
+  valor negativo, texto com espaços normalizados, ordenado pelo conteúdo, regravado só se mudou.
+  Por execução: meses sem arquivo + os 3 mais recentes (`--todos`, `--ano/--mes`, `--dry-run`).
+  Sai 2 se alguma entidade falhou (o workflow trata como aviso).
+- **Conferência** (2026-12-02, jan/2025 a dez/2026, as 6 entidades): os 67.450 documentos de
+  empenho da API têm par no espelho (100%), casados um a um por (unidade gestora, nº, data, valor).
+  **Tamanho**: o histórico aumenta `dados/AAAA-MM.json` em ~37% e `dados/mov/` em ~28% (base local
+  de 21 meses: 16,4 → 22,5 MB e 45,7 → 58,4 MB).
+- **Export** (`historicos_portal`): casa o espelho com a tabela `empenhos` por (UG, nº, data,
+  valor). **Movimentação**: o documento E leva o SEU histórico; L e P, o do empenho. **Execução**:
+  o do documento original (sem o original na base, o do documento positivo mais antigo do
+  espelho). `historico` é o último campo de `CAMPOS_DETALHE` e de `CAMPOS_MOV` (em `dados/mov/`
+  vai por dicionário); `montar_execucao/movimento(conn, historicos=None)` — sem o argumento a
+  coluna sai vazia (os testes antigos não dependem do espelho). Documentos idênticos (mesmo nº,
+  dia e valor) recebem os textos em ordem de conteúdo (teste de bytes estáveis). Índice:
+  `historico_empenhos` = `{documentos, com_historico, empenhos}`.
+- **Painel**: coluna **Histórico** (padrão nas duas visões, depois do favorecido; em até 2 linhas,
+  com o texto inteiro na dica — ver "Tabela do Detalhamento sem rolagem lateral"), no topo da ficha do empenho, na busca (que já varre todas as
+  colunas) e no CSV. A chave do `localStorage` das colunas virou `despesas_det_cols_v2` — a escolha
+  guardada antes esconderia a coluna nova.
+- **Não usado ainda**: processo, procedimento licitatório e unidade orçamentária ficam no espelho
+  (mesmo download), fora do export e do painel — a secretaria por empenho abre o recorte por órgão
+  que a rule dizia indisponível; decisão do usuário pendente. As consultas web de liquidações e
+  pagamentos não foram examinadas [Verificar].
+
 ## Gravação estável — mesmo dado, mesmos bytes (2026-10)
 
 Medido em 2026-10-30 (clone espelho recompactado como o do GitHub): o repositório (82 MiB) crescia
@@ -347,11 +405,43 @@ posteriores ao último mês completo): no painel ficam tracejados e marcados com
 do ponto de anomalia e da média móvel; o card do ano mostra `resumo.yoy` (jan–mês de referência) e
 "Último mês completo" no Detalhamento = `resumo.mes_ref`; na retrospectiva saem da série, do
 total e do "mês mais leve". Os arquivos `dados/mov/` são decodificados por `decodificarParte`
-ao baixar (dicionário é por arquivo). Assets versionados: `despesas-app.js?v=26` (com `defer`),
+ao baixar (dicionário é por arquivo). Assets versionados: `despesas-app.js?v=28` (com `defer`),
 `retrospectiva-app.js?v=9`, `favorecido-app.js?v=12` (com `defer`), `comum.js?v=22`, `comum.css?v=12` (bump em todas as páginas ao
 mudar). Carga padrão =
 mandato (2025→ano corrente, `ANO_INICIAL=2025`). `.sqlite`/`.xlsx`/`.csv`, `_backup/`,
 `_candidato/`, `_bruto/` e `*.sqlite.bak-*` no `.gitignore`.
+
+**Tabela do Detalhamento sem rolagem lateral (2026-12 — versão "A · Tudo cabe", escolhida pelo
+usuário entre duas prévias).** Medido antes: a tabela pedia 2.046 px numa faixa de 1.140 (toda
+coluna em uma linha, até 320 px cada), dentro de uma caixa com rolagem própria (`max-height:
+75vh`) — duas rolagens verticais, barra lateral no pé da caixa, os três valores fora da 1ª vista.
+- **`ajustarColunas()`** (despesas-app.js; chamada no fim de `renderDetTabela`/`renderDetGrupos`,
+  no `resize` e por `ResizeObserver` no pai da caixa — a tabela é desenhada com a aba ainda
+  oculta, largura 0): a caixa `.det-scroll` sai da faixa de 1.140 px e usa a largura da JANELA
+  (até `DET_LARGURA_MAX` = 1.760 px, centrada por `margin-left` negativa); `table-layout: fixed`
+  com `<colgroup>`: colunas curtas fixas (`DET_COL_FIXA`: data 88, nº 120…), as de valor medidas
+  em canvas na página corrente (mín. 102) e as de texto dividem o resto por peso
+  (`DET_COL_FLEX`: [mínima, peso] — histórico 4, favorecido 2,2, elemento 1,9…).
+- **Cabe** (colunas padrão a partir de ~1.260 px de janela): `overflow: clip` (não cria contêiner
+  de rolagem — é o que deixa o `sticky` funcionar), só a página rola e o cabeçalho gruda sob a
+  `nav.topnav` (`--det-topo`). **Não cabe** (`.rola`: muitas colunas ligadas ou janela estreita):
+  larguras mínimas, caixa com `overflow: auto` e altura limitada à tela (a barra lateral fica à
+  mão; no pé de 100 linhas ninguém a acharia), cabeçalho preso no topo da caixa e **favorecido
+  congelado** (`sticky; left: 0`, com divisa). A dica "deslize a tabela" só aparece em `.rola`.
+- **Células** (`celulaDet`, só exibição — busca, ordenação, ficha e CSV usam o valor da origem):
+  texto em até 2 linhas (`.cel`, inteiro no `title`); data `dd/mm/aa`; valores sem "R$" (o
+  `<span class="rs">` só aparece nos cartões do celular); elemento/fonte/grupo sem o código
+  numérico na frente; **unidade gestora** fora das colunas padrão — vira etiqueta `.det-tag` ao
+  lado do favorecido quando não é a Prefeitura (nome curto em `UG_CURTA`); **espécie** (reforço,
+  anulação) vira etiqueta ao lado da fase na movimentação. Ligar a coluna tira a etiqueta.
+- **Padrão**: exe = data, favorecido, histórico, função, elemento, nº empenho, 3 valores; mov =
+  data, fase, favorecido, histórico, elemento, nº empenho, 3 valores (nº do documento saiu do padrão).
+- **Medido** (nov/2026, colunas padrão, nas duas visões): 1366×768 e 1920×1080 sem rolagem lateral
+  nem rolagem dentro da caixa, nenhuma coluna fora da vista, histórico com ~296 px / ~480 px em 2
+  linhas; a linha passou de 39 para 53 px (12 e 18 linhas inteiras por tela, eram 16 e 24). 1024
+  px: `.rola` (1.224 px em 992). Celular (≤ 640): cartões como antes, texto longo em até 3 linhas,
+  altura do cartão igual (323 × 327 px). Impressão: `table-layout: auto` e fonte menor — a tabela
+  cabe no papel (antes passava de 2.000 px).
 
 **UI do painel (Lote D3, 2026-09-30).** Cards: total do período, acumulado jan–M (YoY), **último
 mês completo** vs média de 12 meses (`resumo.mes_ref`/`delta_media_pct` — o hub usa o mesmo mês)
@@ -639,9 +729,9 @@ passo final do `despesas.yml` às segundas (`date +%u = 1`) ou `workflow_dispatc
 Testes → cache do `.sqlite` → crawler (partições sem carga; depois `--ano corrente --forcar`, ou
 tudo com `reconciliar_tudo=true`) com tratamento dos códigos 1 (aborta) e 2 (publica e falha no
 fim, lista no `GITHUB_STEP_SUMMARY`) → **`tce.py`** (conciliação com o TCE-SP), **`instrumentos.py`**
-(contratos, convênios, emendas, ordem cronológica) e **`orcamento.py`** (RREO) — falha vira aviso →
+(contratos, convênios, emendas, ordem cronológica), **`empenhos_portal.py`** (histórico dos empenhos, teto de 12 min) e **`orcamento.py`** (RREO) — falha vira aviso →
 `export.py` → **`verificar.py --tolerar-erros`** → commit de
-`despesas-index.json despesas/dados despesas/arvore.json despesas/alertas-estado.json despesas/alertas-candidatos.json despesas/historico despesas/servico-divida.json despesas/conciliacao-tce.json despesas/instrumentos.json despesas/orcamento.json despesas/emendas.json despesas/contratos favorecidos`
+`despesas-index.json despesas/dados despesas/arvore.json despesas/alertas-estado.json despesas/alertas-candidatos.json despesas/historico despesas/servico-divida.json despesas/conciliacao-tce.json despesas/instrumentos.json despesas/orcamento.json despesas/emendas.json despesas/contratos despesas/empenhos-portal favorecidos`
 (o export cria `despesas/historico/` mesmo vazia — `git add` de pasta inexistente derruba o passo)
 → briefing → passo "Falha parcial" (vermelho se alguma partição não atualizou).
 
@@ -695,6 +785,10 @@ python despesas/tce.py --todos
 # Contratos, convênios, emendas e ordem cronológica (portal) / orçamento × execução (RREO)
 python despesas/instrumentos.py --dry-run
 python despesas/orcamento.py --dry-run
+
+# Histórico dos empenhos (consulta web do portal) — um mês sem gravar / faltantes + recentes
+python despesas/empenhos_portal.py --ano 2026 --mes 10 --dry-run
+python despesas/empenhos_portal.py
 ```
 
 **Cuidado ao testar localmente:** `export.py` sem `--saida` sobrescreve artefatos VERSIONADOS

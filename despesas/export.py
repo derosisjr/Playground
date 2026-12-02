@@ -267,6 +267,49 @@ def contratos_portal(diretorio: str | None = None) -> dict:
     return out
 
 
+EMPENHOS_PORTAL_DIR = os.path.join(AQUI, "empenhos-portal")
+
+
+def historicos_portal(conn, diretorio: str | None = None) -> dict:
+    """Histórico dos empenhos, do espelho da consulta web (despesas/empenhos_portal.py — a API
+    não traz o campo). Devolve {"doc": {(ug, nº, data, valor): [históricos]}, "empenho":
+    {"ug|nº": histórico}}. Cada documento tem o seu texto (o reforço e a anulação dizem o
+    motivo); o do EMPENHO é o do documento original — sem o original na base, o do documento
+    mais antigo do espelho. Vazio sem os arquivos."""
+    docs: dict[tuple, list] = {}
+    primeiro: dict[str, tuple] = {}
+    for arq in sorted(glob.glob(os.path.join(diretorio or EMPENHOS_PORTAL_DIR, "*.json"))):
+        try:
+            with open(arq, encoding="utf-8") as f:
+                d = json.load(f)
+            iD, iE, iV, iH = (d["campos"].index(c) for c in ("data", "empenho", "valor", "historico"))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        for ug, linhas in (d.get("entidades") or {}).items():
+            for l in linhas:
+                if not l[iH]:
+                    continue
+                docs.setdefault((ug, l[iE], l[iD], round(l[iV] or 0, 2)), []).append(l[iH])
+                k, ordem = f"{ug}|{l[iE]}", ((l[iV] or 0) <= 0, l[iD], l[iH])   # positivo e mais antigo
+                if k not in primeiro or ordem < primeiro[k]:
+                    primeiro[k] = ordem
+    for v in docs.values():
+        v.sort()
+    emp: dict[str, str] = {}
+    if docs:
+        for r in _q(conn, "SELECT unidade_gestora ug, empenho e, data, valor, "
+                          "CASE WHEN especie='Original' OR especie IS NULL OR especie='' THEN 0 ELSE 1 END outro "
+                          "FROM empenhos ORDER BY ug, e, outro, data, valor"):
+            k = f"{r['ug']}|{r['e']}"
+            if k not in emp:
+                h = docs.get((r["ug"], r["e"], r["data"], round(r["valor"] or 0, 2)))
+                if h:
+                    emp[k] = h[0]
+        for k, ordem in primeiro.items():
+            emp.setdefault(k, ordem[2])
+    return {"doc": docs, "empenho": emp}
+
+
 def _instrumentos_do(chave: str, contratos: dict) -> dict | None:
     """Contratos e convênios do favorecido — só identidade com CNPJ e com os arquivos
     carregados (None: não dá para dizer "sem contrato")."""
@@ -2387,13 +2430,15 @@ def exportar_arvore(conn, indice: dict) -> int:
 CAMPOS_DETALHE = [
     "data", "unidade_gestora", "tipo", "nome_favorecido", "documento_favorecido",
     "funcao", "subfuncao", "programa", "elemento_despesa", "fonte_recurso",
-    "grupo_despesa", "empenho", "empenhado", "liquidado", "pago",
+    "grupo_despesa", "empenho", "empenhado", "liquidado", "pago", "historico",
 ]
 COLS_NUM = {"empenhado", "liquidado", "pago"}
 
 
-def montar_execucao(conn) -> list[dict]:
-    """Devolve uma linha por empenho (+ não casados), com _periodo (AAAAMM do empenho)."""
+def montar_execucao(conn, historicos: dict | None = None) -> list[dict]:
+    """Devolve uma linha por empenho (+ não casados), com _periodo (AAAAMM do empenho).
+    `historicos` = historicos_portal(); sem ele a coluna `historico` fica vazia."""
+    hist_emp = (historicos or {}).get("empenho") or {}
     rows = []
     # 1) Empenhos da base, com liquidado e pago somados por empenho.
     for r in _q(conn, """
@@ -2471,6 +2516,7 @@ def montar_execucao(conn) -> list[dict]:
     for g in rows:
         if g["pago"] is None and g["tipo"] not in (T_EMPENHO, T_EMPENHO_PARCIAL):
             g["pago"] = 0.0
+        g["historico"] = hist_emp.get(f"{g['unidade_gestora']}|{g['empenho']}") if g["empenho"] else None
     rows.sort(key=lambda x: (x["_periodo"], x["data"] or "", -(x["pago"] or 0),
                              *(str(x.get(c)) for c in CAMPOS_DETALHE)))   # empate: ordem total
     return rows
@@ -2480,16 +2526,27 @@ def montar_execucao(conn) -> list[dict]:
 CAMPOS_MOV = [
     "data", "fase", "especie", "unidade_gestora", "tipo", "nome_favorecido", "documento_favorecido",
     "funcao", "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa",
-    "empenho", "documento", "empenhado", "liquidado", "pago", "periodo_empenho",
+    "empenho", "documento", "empenhado", "liquidado", "pago", "periodo_empenho", "historico",
 ]
 # colunas codificadas por dicionário nos arquivos mensais (reduz ~4× o tamanho)
 MOV_DICIONARIO = ["unidade_gestora", "nome_favorecido", "documento_favorecido", "funcao",
-                  "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa"]
+                  "subfuncao", "programa", "elemento_despesa", "fonte_recurso", "grupo_despesa", "historico"]
 
 
-def montar_movimento(conn) -> list[dict]:
+def montar_movimento(conn, historicos: dict | None = None) -> list[dict]:
     """Uma linha por documento de estágio (E/L/P) no mês da PRÓPRIA data. Um empenho de
-    janeiro pago em agosto gera a linha E em janeiro e a linha P em agosto."""
+    janeiro pago em agosto gera a linha E em janeiro e a linha P em agosto.
+    `historicos` = historicos_portal(): o documento de empenho leva o SEU histórico (o do
+    reforço e o da anulação são próprios); a liquidação e o pagamento, o do empenho."""
+    hist_emp = (historicos or {}).get("empenho") or {}
+    fila = {k: list(v) for k, v in ((historicos or {}).get("doc") or {}).items()}
+
+    def hist_doc(r, k):
+        v = fila.get((r["unidade_gestora"], r["empenho"], r["data"], round(r["valor"] or 0, 2)))
+        if not v:
+            return hist_emp.get(k)
+        return v.pop(0) if len(v) > 1 else v[0]   # documentos idênticos: um texto para cada
+
     todos, originais = _empenhos_na_base(conn)
     periodo_emp = {}
     for r in _q(conn, "SELECT unidade_gestora ug, empenho e, MIN(ano*100+mes) p FROM empenhos GROUP BY ug, e"):
@@ -2497,18 +2554,24 @@ def montar_movimento(conn) -> list[dict]:
     rows = []
     comuns = ("unidade_gestora, data, especie, empenho, elemento_despesa, funcao, subfuncao, programa, "
               "fonte_recurso, grupo_despesa, documento_favorecido, nome_favorecido, valor, ano*100+mes periodo")
-    for r in _q(conn, f"SELECT {comuns}, empenho documento, tipo_empenho FROM empenhos"):
+    # ORDER BY: entre documentos idênticos (mesmo nº, dia e valor) a fila de históricos é
+    # distribuída na ordem do conteúdo, não na ordem física do SQLite
+    for r in _q(conn, f"SELECT {comuns}, empenho documento, tipo_empenho FROM empenhos "
+                      "ORDER BY unidade_gestora, empenho, data, valor, especie, tipo_empenho"):
         k = f"{r['unidade_gestora']}|{r['empenho']}"
         rows.append(_linha_mov(r, "E", T_EMPENHO if k in originais else T_EMPENHO_PARCIAL,
-                               r["documento"], periodo_emp.get(k), empenhado=r["valor"]))
+                               r["documento"], periodo_emp.get(k), empenhado=r["valor"],
+                               historico=hist_doc(r, k)))
     for r in _q(conn, f"SELECT {comuns}, liquidacao documento, tipo_liquidacao tf FROM liquidacoes"):
         k = f"{r['unidade_gestora']}|{r['empenho']}"
         rows.append(_linha_mov(r, "L", classificar_documento(r["tf"], r["empenho"], k in todos),
-                               r["documento"], periodo_emp.get(k), liquidado=r["valor"]))
+                               r["documento"], periodo_emp.get(k), liquidado=r["valor"],
+                               historico=hist_emp.get(k) if r["empenho"] else None))
     for r in _q(conn, f"SELECT {comuns}, pagamento documento, tipo_pagamento tf FROM pagamentos"):
         k = f"{r['unidade_gestora']}|{r['empenho']}"
         rows.append(_linha_mov(r, "P", classificar_documento(r["tf"], r["empenho"], k in todos),
-                               r["documento"], periodo_emp.get(k), pago=r["valor"]))
+                               r["documento"], periodo_emp.get(k), pago=r["valor"],
+                               historico=hist_emp.get(k) if r["empenho"] else None))
     # ordem TOTAL pelo conteúdo: (mês, data, fase) e, no empate, todas as colunas. Sem
     # isto o empate saía na ordem física do SQLite — que muda a cada recarga do ano
     # corrente — e os arquivos de dados/mov/ eram regravados todo dia sem dado novo
@@ -2517,7 +2580,8 @@ def montar_movimento(conn) -> list[dict]:
     return rows
 
 
-def _linha_mov(r, fase, tipo, documento, periodo_emp, empenhado=None, liquidado=None, pago=None) -> dict:
+def _linha_mov(r, fase, tipo, documento, periodo_emp, empenhado=None, liquidado=None, pago=None,
+               historico=None) -> dict:
     return {"_periodo": r["periodo"], "data": r["data"], "fase": fase,
             "especie": r["especie"] or "Original", "unidade_gestora": r["unidade_gestora"], "tipo": tipo,
             "nome_favorecido": r["nome_favorecido"], "documento_favorecido": r["documento_favorecido"],
@@ -2525,7 +2589,7 @@ def _linha_mov(r, fase, tipo, documento, periodo_emp, empenhado=None, liquidado=
             "elemento_despesa": r["elemento_despesa"], "fonte_recurso": r["fonte_recurso"],
             "grupo_despesa": r["grupo_despesa"], "empenho": r["empenho"] or "", "documento": documento or "",
             "empenhado": empenhado, "liquidado": liquidado, "pago": pago,
-            "periodo_empenho": periodo_emp}
+            "periodo_empenho": periodo_emp, "historico": historico}
 
 
 def exportar_movimento_mensal(rows: list[dict]) -> list[dict]:
@@ -3121,8 +3185,14 @@ def main():
     n_fav_raiox = exportar_favorecidos(conn, indice, ident, contratos)
     indice["instrumentos"] = instrumentos_indice()
     n_arvore = exportar_arvore(conn, indice)
-    execucao = montar_execucao(conn)
-    movimento = montar_movimento(conn)
+    # histórico dos empenhos: espelho da consulta web (entrada lida do repo, como os contratos)
+    historicos = historicos_portal(conn)
+    execucao = montar_execucao(conn, historicos)
+    movimento = montar_movimento(conn, historicos)
+    docs_e = [r for r in movimento if r["fase"] == "E"]
+    indice["historico_empenhos"] = {"documentos": len(docs_e),
+                                    "com_historico": sum(1 for r in docs_e if r["historico"]),
+                                    "empenhos": len(historicos["empenho"])}
     indice["meses"] = exportar_detalhe_mensal(execucao)
     indice["meses_movimento"] = exportar_movimento_mensal(movimento)
     indice["cubos"] = exportar_cubos(movimento, ident)   # Explorador de pagamentos (SQL no navegador)
