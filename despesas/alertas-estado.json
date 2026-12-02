@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-11-30",
+ "atualizado_em": "2026-12-02",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -136,11 +136,6 @@
    "primeiro_em": "2026-09-29",
    "tipo": "pico_favorecido",
    "titulo": "Pico de pagamento a favorecido: STAGLIORIO ENGENHARIA LTDA em 2026-08"
-  },
-  "46077fffe863": {
-   "primeiro_em": "2026-09-29",
-   "tipo": "favorecido_novo",
-   "titulo": "Favorecido novo de alto valor: CONSÓRCIO SQF - IP SANTOS, CONSTITUÍDO PELAS EMPRESAS QUANTUM ENGENHARIA LTDA, SEVEN ENGENHARIA E CONSULTORIA ELÉTRICA LTDA E FORTNORT DESENVOLVIMENTO"
   },
   "aff85c5ac2e6": {
    "primeiro_em": "2026-09-29",
@@ -1205,7 +1200,7 @@
   "c597bb9cd114": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 5 empenhos distintos a HOSPITAL ANA COSTA S/A (2026, CAIXA DE ASSIST. AO SERV.PÚBL. MUNIC. DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 6 empenhos distintos a HOSPITAL ANA COSTA S/A (2026, CAIXA DE ASSIST. AO SERV.PÚBL. MUNIC. DE SANTOS)"
   },
   "41626c25c30b": {
    "primeiro_em": "2026-10-18",
@@ -1290,7 +1285,7 @@
   "9d9659fb718c": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 36 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
+   "titulo": "Triagem de fracionamento: 37 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
   },
   "829ac91b775e": {
    "primeiro_em": "2026-10-18",
@@ -1315,7 +1310,7 @@
   "108d29c7168b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 11 empenhos distintos a BOCCATO & VERCESI LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 13 empenhos distintos a BOCCATO & VERCESI LTDA (2026)"
   },
   "212c0d9208f8": {
    "primeiro_em": "2026-10-18",
@@ -1385,7 +1380,7 @@
   "5f06c6f284b9": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 6 empenhos distintos a ATIVA COMERCIAL HOSPITALAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a ATIVA COMERCIAL HOSPITALAR LTDA (2026)"
   },
   "d739a30c919d": {
    "primeiro_em": "2026-10-18",
@@ -1430,7 +1425,7 @@
   "ec08abcd6bdb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 26 empenhos distintos a PORTAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 27 empenhos distintos a PORTAL LTDA (2026)"
   },
   "0d38179a5ffa": {
    "primeiro_em": "2026-10-18",
@@ -1610,7 +1605,7 @@
   "21eab6d79e53": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 12 empenhos distintos a EUROFINS CLINICAL IMAGEM SANTOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 14 empenhos distintos a EUROFINS CLINICAL IMAGEM SANTOS LTDA (2026)"
   },
   "4e60166f151b": {
    "primeiro_em": "2026-10-18",
@@ -1680,12 +1675,12 @@
   "54787ff122fc": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 20 empenhos distintos a TATIANA REGINA FERREIRA LOPES-ME (2026)"
+   "titulo": "Triagem de fracionamento: 21 empenhos distintos a TATIANA REGINA FERREIRA LOPES-ME (2026)"
   },
   "6cf818e4b70e": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 29 empenhos distintos a INOVAMED HOSPITALAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 30 empenhos distintos a INOVAMED HOSPITALAR LTDA (2026)"
   },
   "0a52881682bf": {
    "primeiro_em": "2026-10-18",
@@ -1910,7 +1905,7 @@
   "1b46225d3cfe": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 79 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 87 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
   },
   "da704b6c18a3": {
    "primeiro_em": "2026-10-18",
@@ -1950,7 +1945,7 @@
   "703b7e8c49e3": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 64 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 66 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
   },
   "c78b573787cf": {
    "primeiro_em": "2026-10-18",
@@ -1985,7 +1980,7 @@
   "5047417ecf89": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 9 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
   },
   "b735c8fa6e26": {
    "primeiro_em": "2026-10-18",
@@ -2035,7 +2030,7 @@
   "4a512278a03b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 31 empenhos distintos a XISMED DISTRIBUIDORA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 32 empenhos distintos a XISMED DISTRIBUIDORA LTDA (2026)"
   },
   "c4374c034751": {
    "primeiro_em": "2026-10-18",
@@ -2135,7 +2130,7 @@
   "6c01e21e90cf": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 69 empenhos distintos a VB ESTRUTURAS TEMPORARIAS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 73 empenhos distintos a VB ESTRUTURAS TEMPORARIAS LTDA (2026)"
   },
   "e7d445fd6e3b": {
    "primeiro_em": "2026-10-18",
@@ -2235,7 +2230,7 @@
   "2b8ae4ae630b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 32 empenhos distintos a SANTA ORANNA INDUSTRIA E COMERCIO LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 34 empenhos distintos a SANTA ORANNA INDUSTRIA E COMERCIO LTDA (2026)"
   },
   "553cb27201fd": {
    "primeiro_em": "2026-10-18",
@@ -2270,7 +2265,7 @@
   "bfc14118a7db": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 40 empenhos distintos a CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 41 empenhos distintos a CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA (2026)"
   },
   "e863d39a12d6": {
    "primeiro_em": "2026-10-18",
@@ -2330,7 +2325,7 @@
   "71a459ee2036": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 50 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
+   "titulo": "Triagem de fracionamento: 54 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
   },
   "923df45b9c79": {
    "primeiro_em": "2026-09-29",
@@ -2345,7 +2340,7 @@
   "5ddfc728d188": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 47 empenhos distintos a IDS SERVIÇOS E SOLUÇÕES LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 51 empenhos distintos a IDS SERVIÇOS E SOLUÇÕES LTDA (2026)"
   },
   "d6a6b87ccec9": {
    "primeiro_em": "2026-10-18",
@@ -2495,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 133 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 136 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -2630,7 +2625,7 @@
   "829f3dcb0a92": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 38 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 40 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
   },
   "675239ddf1bc": {
    "primeiro_em": "2026-10-18",
@@ -3165,12 +3160,12 @@
   "acc5326b99df": {
    "primeiro_em": "2026-10-20",
    "tipo": "concentracao",
-   "titulo": "Concentração: TERRACOM CONSTRUCOES LTDA concentra 88% da função 17 - SANEAMENTO"
+   "titulo": "Concentração: TERRACOM CONSTRUCOES LTDA concentra 92% da função 17 - SANEAMENTO"
   },
   "32d8a8a63c4e": {
    "primeiro_em": "2026-10-20",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 17 empenhos distintos a RODRIGO ESCALEIRA MELQUES 37120647806 (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 18 empenhos distintos a RODRIGO ESCALEIRA MELQUES 37120647806 (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
   },
   "3495b4cc93ed": {
    "primeiro_em": "2026-10-20",
@@ -3240,7 +3235,7 @@
   "6c4d9db301ed": {
    "primeiro_em": "2026-10-23",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 44 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 50 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
   },
   "2881adf791ac": {
    "primeiro_em": "2026-10-24",
@@ -3265,7 +3260,7 @@
   "5c2591bc3792": {
    "primeiro_em": "2026-10-28",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 52 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 54 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
   },
   "4f7911e4cfb0": {
    "primeiro_em": "2026-10-29",
@@ -3320,7 +3315,7 @@
   "2c247fe29cce": {
    "primeiro_em": "2026-11-06",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a CINEMATOGRAFICA POLIFILMES LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 11 empenhos distintos a CINEMATOGRAFICA POLIFILMES LTDA (2026)"
   },
   "a64138e821d0": {
    "primeiro_em": "2026-11-07",
@@ -3435,12 +3430,27 @@
   "f0e8c455177a": {
    "primeiro_em": "2026-11-26",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a CLINICA MED RAD LTDA - EPP (2026)"
+   "titulo": "Triagem de fracionamento: 12 empenhos distintos a CLINICA MED RAD LTDA - EPP (2026)"
   },
   "9f314a5dd18b": {
    "primeiro_em": "2026-11-30",
    "tipo": "favorecido_recorrente",
    "titulo": "Grande recebedor recorrente: PALMÁCEA JARDINS LTDA"
+  },
+  "7f36ce4717e4": {
+   "primeiro_em": "2026-12-02",
+   "tipo": "favorecido_recorrente",
+   "titulo": "Grande recebedor recorrente: NOTRE DAME INTERMÉDICA SAÚDE S.A."
+  },
+  "89950230d1cc": {
+   "primeiro_em": "2026-12-02",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 10 empenhos distintos a PAULA DE MOURA VILLAÇA PAIXÃO (2026, CAIXA DE ASSIST. AO SERV.PÚBL. MUNIC. DE SANTOS)"
+  },
+  "fba4cd5654a5": {
+   "primeiro_em": "2026-12-02",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a FUNDACAO SETTAPORT DE RESPONSABILIDADE SOCIAL E INT.PORTO C (2026)"
   }
  },
  "resolvidos": {
@@ -3710,6 +3720,12 @@
    "tipo": "pago_acima_liquidado",
    "titulo": "Pago acima do liquidado: ILUMINAR PROJETOS CONSTRUCOES E INSTALACOES ELETRICAS EIRELI",
    "resolvido_em": "2026-11-25"
+  },
+  "46077fffe863": {
+   "primeiro_em": "2026-09-29",
+   "tipo": "favorecido_novo",
+   "titulo": "Favorecido novo de alto valor: CONSÓRCIO SQF - IP SANTOS, CONSTITUÍDO PELAS EMPRESAS QUANTUM ENGENHARIA LTDA, SEVEN ENGENHARIA E CONSULTORIA ELÉTRICA LTDA E FORTNORT DESENVOLVIMENTO",
+   "resolvido_em": "2026-12-02"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "contratos": {
-  "cnpjs": 1797,
+  "cnpjs": 1798,
   "desde": 2019,
   "pf_omitidos": 2957,
   "por_ano": {
@@ -11,17 +11,17 @@
    "2023": 1207,
    "2024": 1525,
    "2025": 1988,
-   "2026": 537
+   "2026": 538
   },
   "sem_documento": 141,
-  "total": 6870
+  "total": 6871
  },
  "convenios_firmados": {
   "cnpjs": 250,
   "desde": 2025,
   "por_ano": {
    "2025": 399,
-   "2026": 334
+   "2026": 349
   }
  },
  "emendas": {
