@@ -11,7 +11,13 @@ viram comentário na mesma issue; fechar a issue (depois de corrigir) zera o cic
 Runs já citadas na issue não são repetidas, então rodar duas vezes não duplica.
 
 Só stdlib + `gh` (já instalado no runner). Variáveis: GH_TOKEN, GITHUB_REPOSITORY,
-JANELA_HORAS (padrão 25). Com `--dry-run` só imprime o que faria.
+JANELA_HORAS (padrão 72). Com `--dry-run` só imprime o que faria.
+
+A janela era de 25 h, contando que este workflow rodasse uma vez por dia. Mas o
+`schedule` do GitHub atrasa horas (set–dez/2026: mediana de 5 a 9 h, pico de
+21 h) e o intervalo entre duas execuções passou de 25 h oito vezes desde 27/10
+— falha nesse vão nunca virava issue. Com 72 h a sobreposição cobre o atraso;
+não duplica, porque runs já citadas são puladas.
 """
 
 import json
@@ -34,7 +40,7 @@ def gh(*args) -> str:
 def main() -> int:
     seco = "--dry-run" in sys.argv
     repo = os.environ["GITHUB_REPOSITORY"]
-    horas = int(os.environ.get("JANELA_HORAS") or 25)
+    horas = int(os.environ.get("JANELA_HORAS") or 72)
     desde = (datetime.now(timezone.utc) - timedelta(hours=horas)).strftime("%Y-%m-%dT%H:%M:%SZ")
     runs = json.loads(gh("run", "list", "--repo", repo, "--limit", "200",
                          "--created", f">={desde}",

@@ -737,8 +737,9 @@ de contexto, ≤ 2 por regra e 1 por favorecido, 12 no total; sem histórico o e
 gasto por função, favorecidos por identidade (fornecedores × entes públicos), maiores pagamentos
 e empenhos novos. CLI: `--dry-run`, `--salvar PATH`, `--semana N`, `--defasagem N`, `--db X`.
 Destinatários: **`DESPESAS_BRIEFING_TO`** → **`RESPOSTAS_EMAIL_TO`** → **`GMAIL_TO`**. Agendamento:
-passo final do `despesas.yml` às segundas (`date +%u = 1`) ou `workflow_dispatch` com
-`forcar_briefing=true`.
+passo final do `despesas.yml` às segundas (`TZ=America/Sao_Paulo date +%u = 1` — dia de
+Brasília desde 2026-12, porque o cron atrasa horas; ver `github-actions.md`) ou
+`workflow_dispatch` com `forcar_briefing=true`.
 
 ## Workflow (`.github/workflows/despesas.yml`)
 
