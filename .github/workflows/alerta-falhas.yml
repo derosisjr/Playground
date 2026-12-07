@@ -43,3 +43,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           JANELA_HORAS: ${{ github.event.inputs.janela_horas }}
         run: python .github/scripts/alerta_falhas.py
+
+      # Vigia do vigia (2026-12): se o cron deixar de rodar, este alerta para junto
+      # e ninguém avisa. Com o secret HEALTHCHECK_ALERTA_URL (URL de ping de um check
+      # do healthchecks.io: período de 1 dia, tolerância de 36 h por causa do atraso
+      # do cron), o serviço manda e-mail quando o ping não chega. Só pinga depois de
+      # o passo acima dar certo. Sem o secret, não faz nada.
+      - name: Ping do vigia externo (healthchecks.io)
+        env:
+          HC_URL: ${{ secrets.HEALTHCHECK_ALERTA_URL }}
+        run: |
+          if [ -z "$HC_URL" ]; then
+            echo "HEALTHCHECK_ALERTA_URL não configurado: sem vigia externo."
+            exit 0
+          fi
+          curl -fsS -m 10 --retry 3 -o /dev/null "$HC_URL" \
+            || echo "::warning::o ping do healthchecks.io falhou"

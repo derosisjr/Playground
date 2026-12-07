@@ -22,6 +22,10 @@ permissions:
 # um `open()` sem `encoding=` dependeria do locale do runner.
 env:
   PYTHONUTF8: "1"
+  # O uv só instala pacote publicado há mais de 7 dias: versão recém-publicada de uma
+  # dependência indireta é a porta de entrada típica de pacote malicioso. Um pin novo
+  # com menos de 7 dias de vida falha a instalação de propósito (ver github-actions.md).
+  UV_EXCLUDE_NEWER: "7 days"
 
 jobs:
   gerar-briefing:

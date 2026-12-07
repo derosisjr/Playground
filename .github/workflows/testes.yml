@@ -55,6 +55,10 @@ permissions: {}
 # UTF-8 como codificação padrão do Python (vira o padrão no 3.15, out/2026).
 env:
   PYTHONUTF8: "1"
+  # O uv só instala pacote publicado há mais de 7 dias: versão recém-publicada de uma
+  # dependência indireta é a porta de entrada típica de pacote malicioso. Um pin novo
+  # com menos de 7 dias de vida falha a instalação de propósito (ver github-actions.md).
+  UV_EXCLUDE_NEWER: "7 days"
 
 jobs:
   testes:
@@ -138,3 +142,41 @@ jobs:
       - name: Campos públicos (lista branca)
         if: ${{ !cancelled() }}
         run: python .github/scripts/checar_publicos.py
+
+  # Teste de fumaça do site (2026-12): abre cada página da raiz num navegador de
+  # verdade e falha em exceção de JavaScript, arquivo local ausente (404) ou
+  # console.error do próprio site. O Pages publica direto do master, sem build —
+  # um <script src> errado só aparecia quando alguém abria o painel. Job à parte:
+  # falha de navegador não esconde o resultado das suítes Python, e vice-versa.
+  # Usa o Chrome que já vem na imagem do runner (FUMACA_CANAL), sem baixar navegador.
+  fumaca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # este workflow não faz push
+
+      - name: Configurar Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.12.10"
+          enable-cache: true
+          cache-dependency-glob: ".github/scripts/requirements-fumaca.txt"
+
+      - name: Instalar Playwright (só o pacote; o navegador é o do runner)
+        run: uv pip install --system -r .github/scripts/requirements-fumaca.txt
+
+      - name: Abrir cada página do site
+        env:
+          FUMACA_CANAL: chrome
+        run: python .github/scripts/fumaca_site.py
