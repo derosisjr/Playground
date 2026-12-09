@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-08",
+ "atualizado_em": "2026-12-09",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1225,7 +1225,7 @@
   "b1b710aa3520": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 18 empenhos distintos a VIAÇÃO PIRACICABANA S A (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 19 empenhos distintos a VIAÇÃO PIRACICABANA S A (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
   },
   "456b4b025b40": {
    "primeiro_em": "2026-10-18",
@@ -1425,7 +1425,7 @@
   "ec08abcd6bdb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 28 empenhos distintos a PORTAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 29 empenhos distintos a PORTAL LTDA (2026)"
   },
   "0d38179a5ffa": {
    "primeiro_em": "2026-10-18",
@@ -1440,7 +1440,7 @@
   "84f6bbb50b0a": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 105 empenhos distintos a R.J VELLOSO ADVOGADOS ASSOCIADOS (2026)"
+   "titulo": "Triagem de fracionamento: 106 empenhos distintos a R.J VELLOSO ADVOGADOS ASSOCIADOS (2026)"
   },
   "2cb246b8eea2": {
    "primeiro_em": "2026-09-29",
@@ -1530,7 +1530,7 @@
   "50d1426e92bb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 9 empenhos distintos a MARCIO DEMONTE (2026)"
+   "titulo": "Triagem de fracionamento: 10 empenhos distintos a MARCIO DEMONTE (2026)"
   },
   "cfb277b4234e": {
    "primeiro_em": "2026-10-18",
@@ -1945,7 +1945,7 @@
   "703b7e8c49e3": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 73 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 74 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
   },
   "c78b573787cf": {
    "primeiro_em": "2026-10-18",
@@ -2110,7 +2110,7 @@
   "49e04eae1470": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a CUIDA PRODUTOS PARA A SAÚDE LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 9 empenhos distintos a CUIDA PRODUTOS PARA A SAÚDE LTDA (2026)"
   },
   "30d5d3b7907f": {
    "primeiro_em": "2026-09-29",
@@ -2230,7 +2230,7 @@
   "2b8ae4ae630b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 34 empenhos distintos a SANTA ORANNA INDUSTRIA E COMERCIO LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 35 empenhos distintos a SANTA ORANNA INDUSTRIA E COMERCIO LTDA (2026)"
   },
   "553cb27201fd": {
    "primeiro_em": "2026-10-18",
@@ -2275,7 +2275,7 @@
   "6a4547d8c4e0": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 111 empenhos distintos a BRAFEM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 119 empenhos distintos a BRAFEM COMERCIAL LTDA (2026)"
   },
   "58460c308ee9": {
    "primeiro_em": "2026-09-29",
@@ -2450,7 +2450,7 @@
   "3eb4e7ad2bbf": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 103 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 104 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
   },
   "3eb5cb193ad7": {
    "primeiro_em": "2026-09-29",
@@ -2460,7 +2460,7 @@
   "82978004ad9b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 44 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 45 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
   },
   "d932097cf5f2": {
    "primeiro_em": "2026-10-18",
@@ -2490,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 148 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 155 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -2510,7 +2510,7 @@
   "13edd4a9b671": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 9 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "3245456136f2": {
    "primeiro_em": "2026-10-18",
@@ -2715,7 +2715,7 @@
   "f1d1b63e466d": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 130 empenhos distintos a GYSELE GOMES DE CARVALHO MURARO (2026)"
+   "titulo": "Triagem de fracionamento: 131 empenhos distintos a GYSELE GOMES DE CARVALHO MURARO (2026)"
   },
   "f30f9bc4ae28": {
    "primeiro_em": "2026-10-18",
@@ -3190,7 +3190,7 @@
   "d6fbaf867da4": {
    "primeiro_em": "2026-10-20",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 31 empenhos distintos a ROSA MARIA DOS PASSOS (2026)"
+   "titulo": "Triagem de fracionamento: 32 empenhos distintos a ROSA MARIA DOS PASSOS (2026)"
   },
   "ae6f41cdbfa9": {
    "primeiro_em": "2026-10-20",
@@ -3475,7 +3475,7 @@
   "c69d9a664108": {
    "primeiro_em": "2026-12-04",
    "tipo": "concentracao",
-   "titulo": "Concentração: ULTRA LITORAL SERVIÇOS E CONSERVAÇÃO LTDA. concentra 74% da função 11 - TRABALHO"
+   "titulo": "Concentração: ULTRA LITORAL SERVIÇOS E CONSERVAÇÃO LTDA. concentra 73% da função 11 - TRABALHO"
   },
   "7af4cca27e83": {
    "primeiro_em": "2026-12-08",
