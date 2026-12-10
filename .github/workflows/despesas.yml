@@ -161,6 +161,9 @@ jobs:
 
       # Briefing semanal por e-mail aos assessores: roda na SEGUNDA (após o
       # crawl+export, com a base do mesmo run) ou quando forçado manualmente.
+      # O dia é o de Brasília, não o UTC do runner: o cron das 07:41 UTC tem
+      # começado com 5 a 21 h de atraso, e em UTC a segunda acaba 3 h antes.
+      # Atraso acima de ~19 h ainda pula o envio (usar forcar_briefing).
       - name: Briefing semanal (segunda-feira)
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -173,7 +176,7 @@ jobs:
         run: |
           # e-mail de teste sobrepõe os destinatários só nesta execução
           [ -n "$TESTE" ] && export DESPESAS_BRIEFING_TO="$TESTE"
-          if [ -n "$TESTE" ] || [ "$(date +%u)" = "1" ] || [ "$FORCAR_BRIEFING" = "true" ]; then
+          if [ -n "$TESTE" ] || [ "$(TZ=America/Sao_Paulo date +%u)" = "1" ] || [ "$FORCAR_BRIEFING" = "true" ]; then
             python despesas/briefing.py
           else
             echo "Fora de segunda e sem --forcar_briefing: briefing nao enviado."

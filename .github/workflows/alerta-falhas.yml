@@ -3,7 +3,7 @@ name: Alerta de falhas
 # Nenhum workflow avisava quando falhava (Briefing ficou 16 execuções vermelho,
 # Respostas parou de publicar e Preços perdeu uma coleta sem ninguém saber).
 # Uma vez por dia, abre ou atualiza uma issue "[falha] <workflow>" para cada
-# workflow que falhou nas últimas 25 h — a issue notifica por e-mail.
+# workflow que falhou nas últimas 72 h — a issue notifica por e-mail.
 #
 # Varredura agendada, e não `workflow_run`/passo `if: failure()` em cada
 # workflow: um arquivo só, sem tocar nos 10 workflows e sem gatilho privilegiado.
@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       janela_horas:
-        description: "Janela em horas (padrão 25)"
+        description: "Janela em horas (padrão 72)"
         required: false
-        default: "25"
+        default: "72"
 
 permissions: {}
 

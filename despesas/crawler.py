@@ -92,6 +92,13 @@ API = f"{BASE_URL}/api/transparencia.asmx"
 # em 2026-07-09 — o filtro pega o token "Bot". UA sem essa palavra, ainda
 # identificando quem somos e com link de contato, volta a receber 200.
 HEADERS = {"User-Agent": "GabineteSantos/1.0 (+https://github.com/derosisjr/Playground)"}
+# Bloqueio por IP de ORIGEM (medido em 2026-12-06, run 47720796697): em 4 runners do
+# GitHub (3 regiões da Azure nos EUA) o portal devolveu 403 "Request forbidden by
+# administrative rules" a QUALQUER cliente — este UA, UA de Chrome, impressão digital
+# de navegador (curl_cffi) e até a página inicial — enquanto de um IP brasileiro os
+# mesmos clientes recebiam 200. Vai e volta por dias (27–29/11 e 05–06/12 barrado;
+# 30/11–04/12 liberado). Trocar UA ou cliente HTTP não resolve; só muda o resultado
+# rodar de outra rede ou o portal liberar.
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(AQUI, "despesas.sqlite")
@@ -745,7 +752,8 @@ def main():
     # Nada tentado (cache quente, 0 erros) segue sendo sucesso legítimo.
     if falhas and not sucessos:
         print(f"ERRO FATAL: nenhuma coleta funcionou ({len(falhas)} falhas). "
-              f"Portal fora do ar, bloqueio por User-Agent ou API mudou.", file=sys.stderr)
+              f"Portal fora do ar, bloqueio por User-Agent ou por IP de origem "
+              f"(403 em tudo = IP; ver o comentário de HEADERS), ou API mudou.", file=sys.stderr)
         sys.exit(1)
     if falhas:
         sys.exit(2)

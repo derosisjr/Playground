@@ -36,7 +36,7 @@ Os workflows de base (`despesas`, `legis`, `proposituras`, `respostas-executivo`
 `precos-backfill` de disparo manual) commitam pela composite action
 **`.github/actions/commitar`** (entradas `caminhos`, `mensagem`, `sem-mudancas`, `com-data`), que
 faz `git add`/`commit` e, antes do `push`, **`git pull --rebase --autostash` com 3 tentativas**.
-Usam `actions/checkout@v5` **sem `fetch-depth`** (histórico raso, 1 commit — o pull traz só o que
+Usam `actions/checkout` (pinado por SHA, ver "Endurecimento") **sem `fetch-depth`** (histórico raso, 1 commit — o pull traz só o que
 falta). Não há `concurrency:` geral: os workflows tocam arquivos distintos e o rebase resolve a
 corrida; a exceção é o par `precos`/`precos-backfill`, que escreve o mesmo `precos/espelho` e por
 isso divide o grupo `concurrency: precos-espelho`. Os únicos gatilhos `on: push` são de
@@ -78,7 +78,13 @@ Consequências a respeitar ao mexer neles:
   (ver `.claude/rules/proposituras.md`). Corrigido em despesas, endividamento, indicadores,
   proposituras e respostas-executivo em 2026-08; legis ganhou guarda de volume (≥ 3.000) e o
   crawler passou a sair 1 quando toda chamada falha, em 2026-09.
-- **Falha vira issue.** `alerta-falhas.yml` (diário, 21:30 UTC) abre ou comenta uma issue `[falha] <workflow>` para cada workflow que falhou nas últimas 25 h (`.github/scripts/alerta_falhas.py`, `--dry-run` local). Feche a issue depois de corrigir; enquanto aberta, falhas novas entram como comentário. Antes disso nada avisava: o Briefing ficou 16 execuções vermelho (ago–out/2026).
+- **O horário do cron é o pedido, não o real.** Medido em set–dez/2026: o `schedule` começa com
+  horas de atraso (Despesas, cron 07:41 UTC: mediana de 5,1 h em setembro, 8,6 h em novembro,
+  pico de 21,3 h em dezembro) e a ordem entre os workflows não é garantida — os horários citados
+  acima e o "bloco 04:00–08:30" são os agendados. Nada pode depender de "roda antes de X" nem de
+  "roda no dia D em UTC": o briefing de segunda testa o dia em `America/Sao_Paulo` (2026-12) e
+  ainda é pulado se o atraso passar de ~19 h.
+- **Falha vira issue.** `alerta-falhas.yml` (diário, 21:30 UTC) abre ou comenta uma issue `[falha] <workflow>` para cada workflow que falhou nas últimas 72 h (`.github/scripts/alerta_falhas.py`, `--dry-run` local; eram 25 h até 2026-12, e o atraso do cron abria vãos maiores que isso — runs já citadas não se repetem). Feche a issue depois de corrigir; enquanto aberta, falhas novas entram como comentário. Antes disso nada avisava: o Briefing ficou 16 execuções vermelho (ago–out/2026).
 - **Falha parcial não pode ficar verde.** O crawler de despesas (2026-09) sai **2** quando
   alguma partição (estágio × mês) não foi atualizada (resposta inválida/suspeita) e 1 quando
   nada funcionou; o `despesas.yml` publica o que ficou íntegro, escreve a lista no
@@ -99,6 +105,11 @@ Consequências a respeitar ao mexer neles:
   v7.0.0, cache v6.1.0, upload-artifact v7.0.1, setup-uv v10.0.1, zizmor-action v0.6.3. Para
   atualizar: `gh api repos/<dono>/<ação>/git/ref/tags/<tag> --jq .object.sha` (se `type` for
   `tag`, resolver o objeto de tag para o commit) e trocar SHA + comentário juntos.
+- **Travas do repositório (2026-12, nas configurações do GitHub, não em arquivo):** ruleset
+  "master: sem force-push nem exclusão" (`non_fast_forward` + `deletion`, sem exceções — um
+  `git push --force` no master é recusado; a `commitar` nunca usou force), exigência de SHA
+  completo em toda ação externa (`sha_pinning_required`; o Pages legado continuou publicando) e
+  alertas do Dependabot ligados (só alertas; nenhum PR automático).
 - **`zizmor.yml`** audita `.github/**` em PR, push no master, toda segunda e sob demanda
   (`min-confidence: medium`; config em `.github/zizmor.yml`). Um `uses:` que volte a tag móvel
   falha o job. Localmente: `pip install zizmor` e `zizmor --min-confidence medium .`.
