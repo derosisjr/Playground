@@ -757,7 +757,39 @@ window.Comum = (() => {
     document.body.appendChild(avisoDados);
   }
 
-  function aoCarregar() { preencherBases(); recolherHero(); abrirApresentacaoPeloLink(); }
+  // ── Títulos das caixas em dois tons (acabamento 2026-12, referência Ramp) ───────────
+  // "Caminho do dinheiro — da fonte do recurso à função e a quem recebeu": a 1ª oração em
+  // tinta cheia, o resto apagado (span.tom2; a cor está no comum.css). Só <h3> de texto puro
+  // dentro de `main .box`, cortado no 1º " — " ou, sem ele, no 1º " (". O texto não muda
+  // (leitor de tela, busca e modo apresentação leem o mesmo). Título que o JS da página
+  // troca depois volta a ser dividido pelo observador.
+  function tituloDoisTons(h) {
+    if (h.children.length) return;
+    const t = h.textContent;
+    let i = t.indexOf(" — ");
+    if (i < 0) i = t.indexOf(" (");
+    if (i < 1) return;
+    const a = document.createElement("span");
+    const b = document.createElement("span");
+    a.textContent = t.slice(0, i);
+    b.textContent = t.slice(i);
+    b.className = "tom2";
+    h.replaceChildren(a, b);
+  }
+  function titulosDoisTons() {
+    const main = document.querySelector("main");
+    if (!main) return;
+    const varrer = () => { for (const h of main.querySelectorAll(".box h3")) tituloDoisTons(h); };
+    varrer();
+    let agendado = false;
+    new MutationObserver(() => {
+      if (agendado) return;
+      agendado = true;
+      requestAnimationFrame(() => { agendado = false; varrer(); });
+    }).observe(main, { childList: true, subtree: true, characterData: true });
+  }
+
+  function aoCarregar() { preencherBases(); recolherHero(); abrirApresentacaoPeloLink(); titulosDoisTons(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", aoCarregar);
   else aoCarregar();
 
