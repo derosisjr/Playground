@@ -850,3 +850,115 @@ html[data-tema="escuro"] .ap-impressao { --ink: #e8ecf3; --card: #101f36; --line
   /* a regra geral de impressão pinta o cabeçalho de toda tabela de cinza e preto */
   .ap-impressao .ap-tabela thead th { background: none !important; color: var(--ap-mudo) !important; }
 }
+
+/* ── Acabamento dos painéis (2026-12) ─────────────────────────────────────────────
+   Aprovado pelo usuário em 2026-12 para TODOS os painéis, a partir da prévia do Radar de
+   Despesas feita com referências do Awesome DESIGN.md: Ramp (cartões de número numa faixa de
+   "livro-razão", títulos em dois tons, cor racionada), Linear (abas sublinhadas; no escuro,
+   degraus de superfície e linhas discretas no lugar das bordas azuis), IBM / Carbon (cabeçalho
+   de tabela claro, rótulos sem caixa-alta) e Mercury (profundidade por tom, sem sombra). Mesma
+   identidade Noturno. Tudo escopado em `main`: o topo escuro e o hub ficam como estavam, e o
+   `main` dá a especificidade que vence os estilos locais de cada página (carregados depois
+   deste arquivo). A divisão dos títulos em dois tons é do comum.js (titulosDoisTons). */
+:root { --faixa: #f4f0e6; --linha-forte: #d3cab6; --linha-hover: #fbf8f1; --coluna-ativa: #ece2c6; }
+html[data-tema="escuro"] {
+  --faixa: #15263f; --linha-forte: #2c4266; --linha-hover: #13233a; --coluna-ativa: #2b3651;
+  --fio: #1b2c46;  /* linha fina do escuro: menos azul que o --line (#22375c) */
+}
+
+/* Cartões de número: uma faixa só, divididos por linhas finas (o `gap` de 1px deixa ver o
+   fundo da faixa). Só quando há cartões — o raio-X tem uma .stats que nasce vazia. */
+main .stats:has(> .stat) {
+  gap: 1px; background: var(--fio, var(--line)); border: 1px solid var(--fio, var(--line));
+  border-radius: var(--r-md); overflow: hidden;
+}
+main .stats:has(> .stat:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  main .stats:has(> .stat:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+main .stats .stat { background: var(--card); border: 0; border-radius: 0; padding: 18px 20px 16px; }
+main .stats .stat::before { display: none; }
+/* Alturas presas às do esqueleto que cada página desenha enquanto o dado não chega (rótulo 11 px,
+   número 8 + 26 px, subtítulo 6 + 12 px, em estilo inline no HTML). Medido na Legislação a
+   1366 px: com o número de 30 px na altura natural o cartão crescia 18 px ao carregar (antes do
+   acabamento, 3 px) e empurrava a página; com o rótulo em 15 px de linha e o número em linha
+   de 1, cresce 5 px. */
+main .stats .stat .rotulo { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; line-height: 15px; }
+main .stats .stat .valor { font-weight: 500; font-size: 30px; line-height: 1; margin-top: 4px; letter-spacing: -.01em; }
+main .stats > .estado-erro { background: var(--card); }
+@media (max-width: 600px) {
+  main .stats .stat { padding: 12px 14px; }
+  main .stats .stat .rotulo { font-size: 11.5px; }
+  main .stats .stat .valor { font-size: 20px; }
+}
+
+/* Abas sublinhadas; no celular, uma grade 2 × 2 (abas escondidas numa rolagem lateral ninguém acha) */
+main .tabs { gap: 4px 28px; border-bottom: 1px solid var(--fio, var(--line)); }
+main .tab {
+  border: 0; border-radius: 0; background: transparent; padding: 10px 0 11px; margin-bottom: -1px;
+  color: var(--muted); font-weight: 600; font-size: 14.5px; box-shadow: inset 0 -2px 0 transparent;
+}
+main .tab:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--linha-forte); }
+/* --gold-texto: o sublinhado é o que marca a aba escolhida e o --gold dá ~2:1 no fundo claro
+   (WCAG 1.4.11 pede 3:1); no escuro as duas cores são a mesma */
+main .tab[aria-selected="true"] { background: transparent; color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold-texto); }
+html[data-tema="escuro"] main .tab { background: transparent; color: var(--muted); border: 0; }
+html[data-tema="escuro"] main .tab:hover { color: var(--ink); }
+html[data-tema="escuro"] main .tab[aria-selected="true"] {
+  background: transparent; color: #fff; border: 0; box-shadow: inset 0 -2px 0 var(--gold);
+}
+@media (max-width: 600px) {
+  main .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 0; }
+  main .tab { text-align: center; margin: 0; border-bottom: 1px solid var(--fio, var(--line)); }
+}
+
+/* Caixas: um pouco mais de ar e título maior, em peso médio (a cor faz a hierarquia) */
+main .box { padding: 18px 20px; margin-bottom: 18px; }
+main .box h3 { font-size: 16px; font-weight: 600; letter-spacing: -.005em; line-height: 1.35; margin-bottom: 14px; }
+main .box h3 .tom2 { color: var(--muted); font-weight: 500; }
+
+/* Alternâncias (Mensal | Diário, Todos | Fornecedores…, Medida do Explorador) como controle
+   segmentado neutro: o dourado fica para o que importa. Só grupos role="group" de .acoes,
+   .periodo-acoes e .seg — botões principais soltos ("Carregar dados") e .chips não mudam. */
+main [role="group"]:is(.acoes, .periodo-acoes, .seg) {
+  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; width: fit-content; max-width: 100%;
+  background: var(--faixa); border: 1px solid var(--fio, var(--line)); border-radius: 11px;
+}
+/* grupo que o JS ainda vai preencher (anos do Explorador): sem a pílula vazia, altura mantida */
+main [role="group"]:is(.acoes, .periodo-acoes, .seg):empty { visibility: hidden; }
+main [role="group"]:is(.acoes, .periodo-acoes, .seg) > .btn {
+  border: 0; background: transparent; color: var(--muted); font-weight: 600; padding: 6px 12px; border-radius: 8px;
+}
+main [role="group"]:is(.acoes, .periodo-acoes, .seg) > .btn:hover { color: var(--ink); }
+main [role="group"]:is(.acoes, .periodo-acoes, .seg) > .btn.primario {
+  background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--fio, var(--line));
+}
+html[data-tema="escuro"] main [role="group"]:is(.acoes, .periodo-acoes, .seg) > .btn {
+  background: transparent; color: var(--muted); border: 0;
+}
+html[data-tema="escuro"] main [role="group"]:is(.acoes, .periodo-acoes, .seg) > .btn.primario {
+  background: #213759; color: #fff; box-shadow: none;
+}
+
+/* Tabelas: cabeçalho claro em vez da faixa marinho, sem caixa-alta, linhas finas. Coluna
+   ativa (ordenação, métrica) em var(--coluna-ativa) nas páginas que a marcam. */
+main thead th {
+  background: var(--faixa); color: var(--ink); font-weight: 600; font-size: 13px;
+  text-transform: none; letter-spacing: normal; border-bottom: 1px solid var(--fio, var(--line));
+}
+main thead th .seta { color: var(--gold-texto); }  /* o --gold-bright some no cabeçalho claro */
+main tbody tr:hover { background: var(--linha-hover); }
+html[data-tema="escuro"] main thead th { color: #d5dde8; }
+html[data-tema="escuro"] main tbody td { border-top-color: var(--fio); }
+
+/* Tema escuro: degraus de superfície e linhas discretas, com um fio de luz no alto (Linear).
+   O "Em resumo" mantém a borda dourada (.resumo-box). */
+html[data-tema="escuro"] main .box:not(.resumo-box),
+html[data-tema="escuro"] main .tabela-wrap {
+  border-color: var(--fio); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+html[data-tema="escuro"] main .alerta {
+  border-top-color: var(--fio); border-right-color: var(--fio); border-bottom-color: var(--fio);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+html[data-tema="escuro"] main .alerta-grupo { border-color: var(--fio); }

@@ -133,6 +133,51 @@ Painel).** A linguagem da Retrospectiva levada a todos os topos, **no comum.css*
   igual ao padding do cartão; `#060e1a` no escuro), tag em mono `--gold-bright`; barra lateral
   dourada mantida. Grade uniforme conferida (mesma altura por fileira).
 
+**Acabamento dos painéis (2026-12 — prévia no Radar de Despesas aprovada pelo usuário "em
+todos").** Referências do Awesome DESIGN.md: Ramp (KPIs em livro-razão, títulos em dois tons, cor
+racionada), Linear (abas sublinhadas; no escuro, degraus de superfície), IBM Carbon (cabeçalho de
+tabela claro, rótulo sem caixa-alta) e Mercury (profundidade por tom, sem sombra) — mesma identidade
+Noturno. Bloco no fim do `comum.css`, **todo escopado em `main`**: o topo escuro e o hub não mudam, e
+o `main` dá a especificidade que vence o `<style>` local (carregado depois do comum).
+- **Tokens**: `--faixa`, `--linha-forte`, `--linha-hover`, `--coluna-ativa` (claro e escuro) e
+  `--fio` só no escuro (linha mais discreta que o `--line`); as regras usam `var(--fio, var(--line))`.
+- **KPIs numa faixa só**: `.stats:has(> .stat)` com `gap: 1px` sobre o fundo da linha (a `.stats`
+  vazia do raio-X fica de fora); 4 cartões = 4 colunas (2 até 900 px); rótulo sem caixa-alta, número
+  em peso 500. **Alturas presas às do esqueleto inline** dos `#stats` (rótulo `line-height: 15px`,
+  número 30 px com `line-height: 1` e `margin-top: 4px`): na altura natural o cartão crescia 18 px
+  ao carregar (Legislação e Requerimentos a 1366 px; antes do acabamento, 3 px; agora, 5 px).
+  Mexeu na tipografia do cartão → medir esqueleto × cartão carregado na mesma largura.
+- **Abas sublinhadas** (sublinhado dourado por `box-shadow` inset no `[aria-selected="true"]`); até
+  600 px, grade 2 × 2 (aba escondida em rolagem lateral ninguém acha).
+- **Títulos das caixas em dois tons** — `titulosDoisTons()` no comum.js (`aoCarregar`): o `h3` de
+  `main .box` só com texto é dividido no 1º " — " (sem ele, no 1º " (") em dois `<span>`, o 2º
+  `.tom2` em `--muted`; o `textContent` não muda. Um `MutationObserver` no `main` (um rAF por
+  quadro) refaz quando o app troca o texto; `h3` com elemento filho não é tocado. **Não escrever no
+  `firstChild` de um `h3` de caixa** (depois da divisão é um `<span>`) — use `textContent`.
+- **Alternâncias = controle segmentado neutro**: `[role="group"]` com `.acoes`, `.periodo-acoes` ou
+  `.seg`, ativo = `.primario` (cartão claro "levantado"; no escuro `#213759`); o dourado fica para
+  o que importa. `.chips` e botões soltos ("Carregar dados") não mudam; grupo vazio fica
+  `visibility: hidden` com a altura (anos do Explorador, que chegam com o índice).
+- **Tabelas**: cabeçalho em `--faixa` (era a faixa marinho), sem caixa-alta, seta em
+  `--gold-texto`; hover de linha; coluna ativa em `--coluna-ativa` (Despesas `.met-ativa`,
+  Explorador `th.ativa`). **Escuro**: caixas, tabelas e alertas com borda `--fio` e um fio de luz no
+  alto (`inset 0 1px 0 rgba(255,255,255,.035)`); o "Em resumo" mantém a borda dourada.
+- **Ajustes locais**: Despesas — `#painel-detalhe .box { padding: 16px }` (o `ajustarColunas()` mede
+  a largura útil da caixa; com os 20 px do comum a tabela perderia 8 px) e abas com mais respiro;
+  Explorador — `.seg .btn { min-height: 32px }` (32 + 3 + 3 + 1 + 1 = os 40 px dos selects ao lado e
+  da reserva do `.ex-anos`).
+- **Contraste**: sublinhado da aba em `--gold-texto` (4,3:1 no fundo claro; o `--gold` dava 2,0:1 e
+  o sublinhado é o que marca a aba escolhida — WCAG 1.4.11); texto apagado na faixa 5,1:1 (claro) e
+  5,7:1 (escuro); seta de ordenação 4,3:1 (3,8:1 na coluna ativa). O segmento escolhido se distingue
+  pela superfície levantada e pelo texto em tinta cheia (+ `aria-pressed`) — mais sutil que o navy
+  de antes; se precisar reforçar, é na regra `.btn.primario` do grupo.
+- **Medido** (Chromium, servidor local; a versão anterior servida por interceptação de rota no
+  Playwright, 3 rodadas intercaladas, 1366 e 390 px): nenhuma página piorou o CLS — as medianas um
+  pouco mais altas no hub (celular) e na Retrospectiva vêm das mesmas origens nas duas versões
+  (régua do topo, título da Retrospectiva), fora do `main`. Hub, Escuta, Regimento, Lei Orgânica,
+  Novidades e Retrospectiva: 0,00% de pixels diferentes nas 4 tomadas (topo, claro, escuro,
+  celular); nenhuma página com rolagem lateral ou erro de console; fumaça ok nas 17 páginas.
+
 **Gráficos: Apache ECharts 6.1.0 via `Comum.grafico` (M4, out/2026 — aprovado pelo usuário).**
 Todo gráfico novo passa por esta camada; **não usar Chart.js em página nova** (Despesas migrou no
 M7, out/2026; resta só o Preço comparado, cujo item ficou para depois).

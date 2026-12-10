@@ -23,7 +23,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="./comum.css?v=15" />
+    <link rel="stylesheet" href="./comum.css?v=16" />
     <style>
       :root {
         --navy: #07111f; --navy2: #0a1628; --navy3: #12263f; --gold: #c9a84c;
@@ -44,7 +44,7 @@
       /* cartões de KPI (.stats/.stat) vêm do comum.css */
 
       /* ── Abas ─────────────────────────────────────────────────────── */
-      .tabs { display: flex; gap: 6px; margin: 8px 0 18px; flex-wrap: wrap; }
+      .tabs { display: flex; gap: 6px; margin: 20px 0 22px; flex-wrap: wrap; }
       .tab { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
         background: var(--card); font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
       .tab:hover { border-color: var(--gold); }
@@ -57,6 +57,9 @@
       @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
       .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; margin-bottom: 16px; }
       .box h3 { margin: 0 0 12px; font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+      /* acabamento 2026-12 (comum.css) dá 18 × 20 px às caixas; a do Detalhamento fica com o recuo
+         de antes, porque ajustarColunas() mede a largura útil dela para a tabela caber sem barra */
+      #painel-detalhe .box { padding: 16px; }
       .box .grafico { --altura-grafico: 300px; }
       #box-mapa .grafico { --altura-grafico: 400px; }
       @media (max-width: 560px) { #box-mapa .grafico { --altura-grafico: 320px; } }
@@ -221,7 +224,7 @@
       }
       /* métrica ativa destacada + linhas clicáveis + grupos */
       #det-tabela th.met-ativa, #det-tabela td.met-ativa { background: rgba(201,168,76,.10); }
-      #det-tabela thead th.met-ativa { background: var(--navy3); }
+      #det-tabela thead th.met-ativa { background: var(--coluna-ativa); }
       .det-linha { cursor: pointer; }
       .det-linha:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
       tr.det-grupo { cursor: pointer; background: color-mix(in srgb, var(--card) 92%, var(--gold)); }
@@ -400,7 +403,7 @@
     </style>
   </head>
   <body>
-    <script src="./comum.js?v=26"></script>
+    <script src="./comum.js?v=27"></script>
     <script>Comum.topbar("despesas.html");</script>
     <header class="hero com-manchete">
       <div class="hero-in">
