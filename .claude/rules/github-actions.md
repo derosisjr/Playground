@@ -107,10 +107,11 @@ Consequências a respeitar ao mexer neles:
 # Endurecimento (2026-09)
 
 - **Toda ação externa é pinada por SHA** com a versão em comentário
-  (`uses: actions/checkout@3d3c42e… # v7.0.1`). Versões em uso: checkout v7.0.1, setup-python
-  v7.0.0, cache v6.1.0, upload-artifact v7.0.1, setup-uv v10.0.1, zizmor-action v0.6.3. Para
-  atualizar: `gh api repos/<dono>/<ação>/git/ref/tags/<tag> --jq .object.sha` (se `type` for
-  `tag`, resolver o objeto de tag para o commit) e trocar SHA + comentário juntos.
+  (`uses: actions/checkout@3d3c42e… # v7.0.1`). As versões em uso são as dos próprios workflows —
+  não listar aqui, que fica velho: o Dependabot propõe as novas uma vez por mês, num PR só (ver
+  `.github/dependabot.yml` abaixo; o 1º foi o #71, em 2026-12). Para atualizar à mão:
+  `gh api repos/<dono>/<ação>/git/ref/tags/<tag> --jq .object.sha` (se `type` for `tag`, resolver
+  o objeto de tag para o commit) e trocar SHA + comentário juntos.
 - **Travas do repositório (2026-12, nas configurações do GitHub, não em arquivo):** ruleset
   "master: sem force-push nem exclusão" (`non_fast_forward` + `deletion`, sem exceções — um
   `git push --force` no master é recusado; a `commitar` nunca usou force), exigência de SHA
