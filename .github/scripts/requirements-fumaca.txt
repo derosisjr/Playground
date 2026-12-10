@@ -1,0 +1,3 @@
+# Dependência do teste de fumaça do site (.github/scripts/fumaca_site.py).
+# Só o pacote: no CI o navegador é o Chrome da imagem do runner (FUMACA_CANAL=chrome).
+playwright==1.60.0

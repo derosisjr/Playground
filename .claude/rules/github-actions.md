@@ -18,6 +18,7 @@ paths:
 | `DOM_SHEET_ID` | ID da planilha dedicada do Monitor do Diário Oficial (reusa `GOOGLE_OAUTH_TOKEN`) |
 | `DOM_BRIEFING_TO` | Destinatário(s) do e-mail diário do DOM — assessores (opcional; cai em `DESPESAS_BRIEFING_TO`) |
 | `RESPOSTAS_EMAIL_TO` | Destinatário(s) do resumo de respostas do Executivo — assessores (fallback de `DOM_BRIEFING_TO`/`DESPESAS_BRIEFING_TO`; cai em `GMAIL_TO`) |
+| `HEALTHCHECK_ALERTA_URL` | URL de ping de um check do healthchecks.io (período 1 dia, tolerância 36 h) — vigia externo do `alerta-falhas.yml`; **opcional**: sem ele o passo não faz nada |
 | `CONSULTA_WORKER_URL` / `CONSULTA_ADMIN_TOKEN` | Worker Cloudflare da escuta pública (`consulta/apurar.py`) — **sem workflow ainda**; `CONSULTA_EMAIL_TO` opcional |
 
 # Camada comum Python (`comum/`)
@@ -51,7 +52,12 @@ módulos `crawler`/`export` colidem num mesmo pytest) e
 tiver `?v=` ou se a mesma URL aparecer com versões diferentes entre páginas, e
 `.github/scripts/checar_publicos.py` (2026-10), que falha se um JSON publicado tiver campo fora da
 lista branca do export da base (roda também no `bases-atualizacao.yml`, depois da guarda de
-frescor). Suíte nova entra como passo novo lá.
+frescor). Suíte nova entra como passo novo lá. Job à parte **`fumaca`** (2026-12):
+`.github/scripts/fumaca_site.py` serve a raiz por `http.server` e abre cada `*.html` no Chrome da
+imagem do runner (`FUMACA_CANAL=chrome`; Playwright fixado em `.github/scripts/requirements-fumaca.txt`,
+sem baixar navegador); reprova exceção de JavaScript, arquivo LOCAL com 4xx/5xx e `console.error` do
+próprio site — recurso externo (CDN, API) fora do ar é só aviso. Localmente:
+`python .github/scripts/fumaca_site.py [pagina.html]`. Página nova na raiz entra sozinha.
 
 Consequências a respeitar ao mexer neles:
 - **Nunca fazer dois workflows escreverem o mesmo arquivo** (fora do par serializado acima). Os
@@ -108,8 +114,21 @@ Consequências a respeitar ao mexer neles:
 - **Travas do repositório (2026-12, nas configurações do GitHub, não em arquivo):** ruleset
   "master: sem force-push nem exclusão" (`non_fast_forward` + `deletion`, sem exceções — um
   `git push --force` no master é recusado; a `commitar` nunca usou force), exigência de SHA
-  completo em toda ação externa (`sha_pinning_required`; o Pages legado continuou publicando) e
-  alertas do Dependabot ligados (só alertas; nenhum PR automático).
+  completo em toda ação externa (`sha_pinning_required`; o Pages legado continuou publicando),
+  alertas e **atualizações de segurança do Dependabot** (PR automático só quando um pacote fixado
+  tem falha conhecida) e **CodeQL na configuração padrão** (Python, JavaScript e workflows).
+- **`.github/dependabot.yml` (2026-12):** atualização de versão só das ações, 1×/mês, num PR
+  agrupado, com espera de 7 dias; troca SHA e comentário juntos. Não alcança os `version:` do uv e
+  do zizmor (à mão). pip fica fora: os `requirements.txt` só mudam com motivo.
+- **`UV_EXCLUDE_NEWER: "7 days"`** no `env` dos 12 workflows que instalam dependências (testado no
+  uv 0.12.10: aceita duração relativa e os 12 `requirements.txt` resolvem): dependência indireta
+  publicada há menos de 7 dias não entra. **Consequência:** um pin novo (`==`) em versão com menos
+  de 7 dias **falha a instalação** — num PR de correção urgente, esperar ou tirar a variável naquele
+  workflow, conscientemente.
+- **Integridade de CDN:** ECharts (`comum.js`) e Chart.js (`precos.html`, do cdnjs desde 2026-12 —
+  o `.min.js` do jsDelivr era gerado na hora, sem conteúdo fixo) carregam com `integrity`; o
+  sqlite-wasm do Explorador confere por `fetch(…, { integrity })`. **PDF.js não tem**: entra por
+  `import()`, que não aceita SRI (exigiria o mesmo truque de Blob para o módulo e o worker).
 - **`zizmor.yml`** audita `.github/**` em PR, push no master, toda segunda e sob demanda
   (`min-confidence: medium`; config em `.github/zizmor.yml`). Um `uses:` que volte a tag móvel
   falha o job. Localmente: `pip install zizmor` e `zizmor --min-confidence medium .`.

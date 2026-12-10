@@ -1,0 +1,24 @@
+# Dependabot — atualizações de versão SÓ das ações do GitHub Actions.
+#
+# Toda ação externa é fixada por SHA com a versão em comentário (ver
+# .claude/rules/github-actions.md); o Dependabot troca o SHA e o comentário juntos.
+# Uma vez por mês, num PR só (grupo "acoes"), e só para versão publicada há 7 dias
+# ou mais. Ele NÃO alcança os `version:` passados às ações (uv, zizmor): esses
+# seguem atualizados à mão.
+#
+# Python fica de fora daqui de propósito: os requirements.txt são fixados com `==`
+# e mudam só quando há motivo. As correções de segurança de pip chegam pelas
+# "Dependabot security updates", ligadas nas configurações do repositório.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      acoes:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"
