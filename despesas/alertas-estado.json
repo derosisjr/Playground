@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-12",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -275,7 +275,7 @@
   "87224e2c1c42": {
    "primeiro_em": "2026-09-29",
    "tipo": "concentracao",
-   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 44% da função 12 - EDUCAÇÃO"
+   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 45% da função 12 - EDUCAÇÃO"
   },
   "2394a64ab596": {
    "primeiro_em": "2026-09-29",
@@ -1595,7 +1595,7 @@
   "35cd1aafa875": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 6 empenhos distintos a SULMEDIC COMÉRCIO DE MEDICAMENTOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a SULMEDIC COMÉRCIO DE MEDICAMENTOS LTDA (2026)"
   },
   "96fc86fc6bee": {
    "primeiro_em": "2026-10-18",
@@ -1980,7 +1980,7 @@
   "5047417ecf89": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 11 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
   },
   "b735c8fa6e26": {
    "primeiro_em": "2026-10-18",
@@ -2010,7 +2010,7 @@
   "ee92ae025682": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 17 empenhos distintos a TELHA MIX MATERIAIS PARA CONSTRUÇÃO EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 18 empenhos distintos a TELHA MIX MATERIAIS PARA CONSTRUÇÃO EIRELI (2026)"
   },
   "dff234571901": {
    "primeiro_em": "2026-10-18",
@@ -2030,7 +2030,7 @@
   "4a512278a03b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 32 empenhos distintos a XISMED DISTRIBUIDORA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 33 empenhos distintos a XISMED DISTRIBUIDORA LTDA (2026)"
   },
   "c4374c034751": {
    "primeiro_em": "2026-10-18",
@@ -2190,7 +2190,7 @@
   "c429c2b32faa": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 9 empenhos distintos a JM COMERCIO DE CLIMATIZADORES LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 12 empenhos distintos a JM COMERCIO DE CLIMATIZADORES LTDA (2026)"
   },
   "ed2c5f67ac9e": {
    "primeiro_em": "2026-10-18",
@@ -2595,7 +2595,7 @@
   "e5e2663a6f40": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 21 empenhos distintos a PERSIANAS NOVA AMERICA LTDA - ME (2026)"
+   "titulo": "Triagem de fracionamento: 22 empenhos distintos a PERSIANAS NOVA AMERICA LTDA - ME (2026)"
   },
   "2b4c94d7c33a": {
    "primeiro_em": "2026-10-18",
@@ -2625,7 +2625,7 @@
   "829f3dcb0a92": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 44 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 45 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
   },
   "675239ddf1bc": {
    "primeiro_em": "2026-10-18",
@@ -3486,6 +3486,16 @@
    "primeiro_em": "2026-12-08",
    "tipo": "pago_acima_liquidado",
    "titulo": "Pago acima do liquidado: CASA DO PARAPLEGICO DE SANTOS"
+  },
+  "d3d8ddedb3bc": {
+   "primeiro_em": "2026-12-12",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 23 empenhos distintos a MMW PRODUTOS HOSPITALARES LTDA (2026)"
+  },
+  "2e6d0ab5cf0f": {
+   "primeiro_em": "2026-12-12",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 4 empenhos distintos a ASSOCIAÇÃO DE INFORMAÇÃO, PROTEÇÃO E DEFESA DO TRABALHADOR - PROTRABALHADOR (2026)"
   }
  },
  "resolvidos": {

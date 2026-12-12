@@ -11,28 +11,28 @@
    "2023": 1207,
    "2024": 1525,
    "2025": 1988,
-   "2026": 541
+   "2026": 542
   },
   "sem_documento": 141,
-  "total": 6874
+  "total": 6875
  },
  "convenios_firmados": {
   "cnpjs": 250,
   "desde": 2025,
   "por_ano": {
    "2025": 399,
-   "2026": 357
+   "2026": 362
   }
  },
  "emendas": {
   "2025": {
-   "emendas": 15,
+   "emendas": 14,
    "por_origem": {
     "Estadual": 2,
-    "Federal": 13
+    "Federal": 12
    },
-   "sem_autor": 9,
-   "valor": 1030000.0
+   "sem_autor": 7,
+   "valor": 930000.0
   },
   "2026": {
    "emendas": 1526,
