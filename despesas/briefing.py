@@ -54,6 +54,9 @@ NAVY, GOLD, MUTED, LINE = "#07111f", "#c9a84c", "#667085", "#e4e7ec"
 RED, AMBER, SLATE = "#b42318", "#b54708", "#475467"
 TOP = 10
 MAX_ALERTAS_BRIEFING = 12
+# Workflow com coleta barrada pelo portal: o briefing sai com a base anterior e diz isso.
+AVISO_COLETA_FALHOU = ("A coleta de hoje não conseguiu baixar dados do portal da Prefeitura; "
+                       "este briefing usa a base da última atualização bem-sucedida.")
 MAX_POR_REGRA = 2          # diversidade: no máximo N alertas da mesma regra
 
 
@@ -337,6 +340,8 @@ def montar_html(d: dict) -> str:
     mc = d.get("mes_completo")
     cob = d.get("cobertura") or {}
     avisos = []
+    if os.environ.get("DESPESAS_COLETA_FALHOU"):
+        avisos.append(AVISO_COLETA_FALHOU)
     if mc:
         avisos.append(f"Último mês completo na base: {mc[1]:02d}/{mc[0]}; meses posteriores ainda "
                       f"estão se preenchendo e não entram em comparações mensais.")
@@ -444,6 +449,8 @@ def montar_texto(d: dict) -> str:
         for a in d["alertas"]:
             tag = "[NOVO] " if a.get("estado") == "novo" else ""
             linhas.append(f"  - {tag}[{a.get('classe', '')}/{a['severidade']}] {a['titulo']}")
+    if os.environ.get("DESPESAS_COLETA_FALHOU"):
+        linhas += ["", AVISO_COLETA_FALHOU]
     mc = d.get("mes_completo")
     if mc:
         linhas += ["", f"Último mês completo na base: {mc[1]:02d}/{mc[0]} (meses posteriores ainda incompletos)."]
