@@ -168,8 +168,14 @@ jobs:
       # O dia é o de Brasília, não o UTC do runner: o cron das 07:41 UTC tem
       # começado com 5 a 21 h de atraso, e em UTC a segunda acaba 3 h antes.
       # Atraso acima de ~19 h ainda pula o envio (usar forcar_briefing).
+      # Coleta barrada pelo portal (403 / página de bloqueio para os IPs do GitHub,
+      # ver crawler.py) não cancela o briefing: ele sai com a base da última execução
+      # boa (o SQLite do cache) e avisa isso no e-mail. Qualquer OUTRA falha (testes,
+      # export, integridade, commit) continua impedindo o envio.
       - name: Briefing semanal (segunda-feira)
+        if: ${{ !cancelled() && (success() || steps.crawl.outcome == 'failure') }}
         env:
+          DESPESAS_COLETA_FALHOU: ${{ steps.crawl.outcome == 'failure' && '1' || '' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DESPESAS_BRIEFING_TO: ${{ secrets.DESPESAS_BRIEFING_TO }}
