@@ -54,6 +54,7 @@ def pauta_para_md(sessao: dict, documentos: list[dict]) -> str:
             ("Tipo de discussão", doc.get("tipoDiscussao")),
             ("Quórum", doc.get("quorum")),
             ("Ementa", doc.get("ementa")),
+            ("Nova ementa", doc.get("novaEmenta")),
             ("Histórico", doc.get("historico")),
             ("Discussão", doc.get("discussao")),
         ]
