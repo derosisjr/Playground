@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-12",
+ "atualizado_em": "2026-12-15",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -350,7 +350,7 @@
   "26c0ae8f57ed": {
    "primeiro_em": "2026-09-29",
    "tipo": "concentracao",
-   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 48% da função 08 - ASSISTÊNCIA SOCIAL"
+   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 47% da função 08 - ASSISTÊNCIA SOCIAL"
   },
   "3b4695b55896": {
    "primeiro_em": "2026-09-29",
@@ -1285,7 +1285,7 @@
   "9d9659fb718c": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 42 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
+   "titulo": "Triagem de fracionamento: 43 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
   },
   "829ac91b775e": {
    "primeiro_em": "2026-10-18",
@@ -1440,12 +1440,12 @@
   "84f6bbb50b0a": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 109 empenhos distintos a R.J VELLOSO ADVOGADOS ASSOCIADOS (2026)"
+   "titulo": "Triagem de fracionamento: 111 empenhos distintos a R.J VELLOSO ADVOGADOS ASSOCIADOS (2026)"
   },
   "2cb246b8eea2": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 120 empenhos distintos a EL ESTRUTURA E EVENTOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 121 empenhos distintos a EL ESTRUTURA E EVENTOS LTDA (2026)"
   },
   "6cd16bb0b635": {
    "primeiro_em": "2026-09-29",
@@ -1555,7 +1555,7 @@
   "e6d7824241ea": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 23 empenhos distintos a NUTRICIONALE COMERCIO DE ALIMENTOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 24 empenhos distintos a NUTRICIONALE COMERCIO DE ALIMENTOS LTDA (2026)"
   },
   "e53cec354248": {
    "primeiro_em": "2026-10-18",
@@ -1645,7 +1645,7 @@
   "ae561dc7f20b": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 60 empenhos distintos a FRONT ESTRUTURAS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 61 empenhos distintos a FRONT ESTRUTURAS LTDA (2026)"
   },
   "6562542cee30": {
    "primeiro_em": "2026-10-18",
@@ -1720,7 +1720,7 @@
   "172122219722": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 46 empenhos distintos a LICICOM COMERCIAL LTDA. (2026)"
+   "titulo": "Triagem de fracionamento: 51 empenhos distintos a LICICOM COMERCIAL LTDA. (2026)"
   },
   "97b8a7eb077d": {
    "primeiro_em": "2026-10-18",
@@ -1745,7 +1745,7 @@
   "d1c15386b6a4": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 50 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
+   "titulo": "Triagem de fracionamento: 51 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
   },
   "6fde14213ce7": {
    "primeiro_em": "2026-10-18",
@@ -2115,7 +2115,7 @@
   "30d5d3b7907f": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 75 empenhos distintos a VB ESTRUTURAS TEMPORARIAS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 79 empenhos distintos a VB ESTRUTURAS TEMPORARIAS LTDA (2026)"
   },
   "91db64a1c854": {
    "primeiro_em": "2026-10-18",
@@ -2155,7 +2155,7 @@
   "c671da6d1ddb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 24 empenhos distintos a ZAION SOLUCOES & TECNOLOGIA EM INFORMATICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 28 empenhos distintos a ZAION SOLUCOES & TECNOLOGIA EM INFORMATICA LTDA (2026)"
   },
   "69aadeffbd5a": {
    "primeiro_em": "2026-10-18",
@@ -2450,7 +2450,7 @@
   "3eb4e7ad2bbf": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 109 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 121 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
   },
   "3eb5cb193ad7": {
    "primeiro_em": "2026-09-29",
@@ -2490,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 155 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 159 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -2645,7 +2645,7 @@
   "b176bc9f5b1a": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 24 empenhos distintos a COMERCIAL CIRÚRGICA RIOCLARENSE LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 25 empenhos distintos a COMERCIAL CIRÚRGICA RIOCLARENSE LTDA (2026)"
   },
   "e2b1c2d434a9": {
    "primeiro_em": "2026-10-18",
@@ -3235,7 +3235,7 @@
   "6c4d9db301ed": {
    "primeiro_em": "2026-10-23",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 54 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 52 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
   },
   "2881adf791ac": {
    "primeiro_em": "2026-10-24",
@@ -3260,7 +3260,7 @@
   "5c2591bc3792": {
    "primeiro_em": "2026-10-28",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 55 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 56 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
   },
   "4f7911e4cfb0": {
    "primeiro_em": "2026-10-29",
@@ -3380,7 +3380,7 @@
   "abcb9dcd98f2": {
    "primeiro_em": "2026-11-17",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 21 empenhos distintos a SEIXAS ANDRE J MENNA SOCIEDADE DE ADVOGADOS (2026, INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES PUBLICOS MUNICIPAIS DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 22 empenhos distintos a SEIXAS ANDRE J MENNA SOCIEDADE DE ADVOGADOS (2026, INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES PUBLICOS MUNICIPAIS DE SANTOS)"
   },
   "d16a06c3d252": {
    "primeiro_em": "2026-11-17",
@@ -3430,7 +3430,7 @@
   "f0e8c455177a": {
    "primeiro_em": "2026-11-26",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 12 empenhos distintos a CLINICA MED RAD LTDA - EPP (2026)"
+   "titulo": "Triagem de fracionamento: 13 empenhos distintos a CLINICA MED RAD LTDA - EPP (2026)"
   },
   "9f314a5dd18b": {
    "primeiro_em": "2026-11-30",
@@ -3525,7 +3525,7 @@
   "ff62b59afcab": {
    "primeiro_em": "2026-12-12",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 4 empenhos distintos a UNIAO DE AMPARO A COMUNIDADE DE ESCOLAS PUBLICAS (MINHA COMUNIDADE) - UACEP (2026)"
+   "titulo": "Triagem de fracionamento: 5 empenhos distintos a UNIAO DE AMPARO A COMUNIDADE DE ESCOLAS PUBLICAS (MINHA COMUNIDADE) - UACEP (2026)"
   },
   "a94fd4924b24": {
    "primeiro_em": "2026-12-12",
@@ -3535,7 +3535,7 @@
   "49f27bcc8b79": {
    "primeiro_em": "2026-12-12",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 11 empenhos distintos a LUV ALIMENTAÇÃO E EVENTOS EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 14 empenhos distintos a LUV ALIMENTAÇÃO E EVENTOS EIRELI (2026)"
   },
   "33227f5f80ce": {
    "primeiro_em": "2026-12-12",
@@ -3551,6 +3551,21 @@
    "primeiro_em": "2026-12-12",
    "tipo": "favorecido_novo",
    "titulo": "Favorecido novo de alto valor: CESTA BASICA BRASIL COMERCIO DE ALIMENTOS LTDA"
+  },
+  "f0db584561e7": {
+   "primeiro_em": "2026-12-15",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 12 empenhos distintos a GALAXY BRINDES E SERVIÇOS EIRELI (2026)"
+  },
+  "62ef45fcd2b4": {
+   "primeiro_em": "2026-12-15",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 4 empenhos distintos a CORTINAS JF DECORAÇOES E COMERCIO EM GERAL LTDA (2026)"
+  },
+  "328cac681c74": {
+   "primeiro_em": "2026-12-15",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a ARRUDA REPRESENTACOES E COMERCIO DE PRODUTOS ALIMENTICIOS LTDA (2026)"
   }
  },
  "resolvidos": {
