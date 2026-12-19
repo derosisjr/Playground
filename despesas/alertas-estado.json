@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-19",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1250,7 +1250,7 @@
   "942b0bececff": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a KAROLINE DE OLIVEIRA CARNEIRO CORTEZ (2026, INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES PUBLICOS MUNICIPAIS DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 9 empenhos distintos a KAROLINE DE OLIVEIRA CARNEIRO CORTEZ (2026, INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES PUBLICOS MUNICIPAIS DE SANTOS)"
   },
   "681984cae4d8": {
    "primeiro_em": "2026-10-18",
@@ -1270,7 +1270,7 @@
   "791374f428ae": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 18 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
+   "titulo": "Triagem de fracionamento: 20 empenhos distintos a ESPACO SOM E LUZ LTDA - ME (2026)"
   },
   "a2bb44fd2095": {
    "primeiro_em": "2026-10-18",
@@ -1530,7 +1530,7 @@
   "50d1426e92bb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a SNP DISTRIBUIDORA E SERVICOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 11 empenhos distintos a SNP DISTRIBUIDORA E SERVICOS LTDA (2026)"
   },
   "cfb277b4234e": {
    "primeiro_em": "2026-10-18",
@@ -1710,7 +1710,7 @@
   "0a6658dffadb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 7 empenhos distintos a ACAPU COMERCIO DE MADEIRAS EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 8 empenhos distintos a ACAPU COMERCIO DE MADEIRAS EIRELI (2026)"
   },
   "115b035e173c": {
    "primeiro_em": "2026-10-18",
@@ -1780,7 +1780,7 @@
   "e366156b9eef": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a VIDROS SOARES RP COMERCIO E SERVIÇOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 13 empenhos distintos a VIDROS SOARES RP COMERCIO E SERVIÇOS LTDA (2026)"
   },
   "246fd61f2a90": {
    "primeiro_em": "2026-10-18",
@@ -2275,7 +2275,7 @@
   "6a4547d8c4e0": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 119 empenhos distintos a BRAFEM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 121 empenhos distintos a BRAFEM COMERCIAL LTDA (2026)"
   },
   "58460c308ee9": {
    "primeiro_em": "2026-09-29",
@@ -2350,7 +2350,7 @@
   "43d3f26b4bd7": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 15 empenhos distintos a MEDI HOUSE IND.E COM.DE PROD.CIR.E HOSP.LTDA. (2026)"
+   "titulo": "Triagem de fracionamento: 16 empenhos distintos a MEDI HOUSE IND.E COM.DE PROD.CIR.E HOSP.LTDA. (2026)"
   },
   "b76e2f81abf5": {
    "primeiro_em": "2026-10-18",
@@ -2490,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 159 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 160 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -2570,7 +2570,7 @@
   "f518d123f791": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 6 empenhos distintos a EDUCANDARIO ANALIA FRANCO (2026)"
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a EDUCANDARIO ANALIA FRANCO (2026)"
   },
   "ac807b2324ec": {
    "primeiro_em": "2026-10-18",
@@ -2625,7 +2625,7 @@
   "829f3dcb0a92": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 48 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 49 empenhos distintos a OESTE SUL CIRURGICA LTDA (2026)"
   },
   "675239ddf1bc": {
    "primeiro_em": "2026-10-18",
@@ -3530,7 +3530,7 @@
   "49f27bcc8b79": {
    "primeiro_em": "2026-12-12",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 14 empenhos distintos a LUV ALIMENTAÇÃO E EVENTOS EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 15 empenhos distintos a LUV ALIMENTAÇÃO E EVENTOS EIRELI (2026)"
   },
   "33227f5f80ce": {
    "primeiro_em": "2026-12-12",
@@ -3621,6 +3621,11 @@
    "primeiro_em": "2026-12-18",
    "tipo": "pico_favorecido",
    "titulo": "Pico de pagamento a favorecido: ESCALA GESTÃO E EXECUÇÃO DE OBRAS LTDA em 2026-06"
+  },
+  "f6c61168627d": {
+   "primeiro_em": "2026-12-19",
+   "tipo": "prazo_rapido",
+   "titulo": "Pago bem mais rápido que a fila: INSTITUTO VISÃO DO BEM"
   }
  },
  "resolvidos": {
