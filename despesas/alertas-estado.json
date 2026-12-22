@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-19",
+ "atualizado_em": "2026-12-22",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1290,7 +1290,7 @@
   "829ac91b775e": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 44 empenhos distintos a ATOMED PROD.MEDICOS E DE AUXILIO HUMANO LTDA. (2026)"
+   "titulo": "Triagem de fracionamento: 48 empenhos distintos a ATOMED PROD.MEDICOS E DE AUXILIO HUMANO LTDA. (2026)"
   },
   "b0f20c4f0db8": {
    "primeiro_em": "2026-10-18",
@@ -1370,7 +1370,7 @@
   "8c6433237f59": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 20 empenhos distintos a STARKEY DO BRASIL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 21 empenhos distintos a STARKEY DO BRASIL LTDA (2026)"
   },
   "f9e597adb972": {
    "primeiro_em": "2026-10-18",
@@ -1695,7 +1695,7 @@
   "9a1c7f836e1d": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 17 empenhos distintos a WS AUDIOLOGY SOLUÇÕES AUDITIVAS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 18 empenhos distintos a WS AUDIOLOGY SOLUÇÕES AUDITIVAS LTDA (2026)"
   },
   "22f643ab124d": {
    "primeiro_em": "2026-10-18",
@@ -2430,7 +2430,7 @@
   "7ec34bc16c30": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 17 empenhos distintos a GN RESOUND PRODUTOS MEDICOS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 18 empenhos distintos a GN RESOUND PRODUTOS MEDICOS LTDA (2026)"
   },
   "de30b82b7cd5": {
    "primeiro_em": "2026-10-18",
@@ -2490,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 160 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 161 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -3170,7 +3170,7 @@
   "3495b4cc93ed": {
    "primeiro_em": "2026-10-20",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a FEDERAÇÃO PAULISTA DE VOLLEYBALL (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 10 empenhos distintos a FEDERAÇÃO PAULISTA DE VOLLEYBALL (2026, FUNDACAO PRO-ESPORTE DE SANTOS)"
   },
   "3b95878b29f1": {
    "primeiro_em": "2026-10-20",
@@ -3490,7 +3490,7 @@
   "2e6d0ab5cf0f": {
    "primeiro_em": "2026-12-12",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 8 empenhos distintos a ASSOCIAÇÃO DE INFORMAÇÃO, PROTEÇÃO E DEFESA DO TRABALHADOR - PROTRABALHADOR (2026)"
+   "titulo": "Triagem de fracionamento: 7 empenhos distintos a ASSOCIAÇÃO DE INFORMAÇÃO, PROTEÇÃO E DEFESA DO TRABALHADOR - PROTRABALHADOR (2026)"
   },
   "8192878d5038": {
    "primeiro_em": "2026-12-12",
@@ -3626,6 +3626,16 @@
    "primeiro_em": "2026-12-19",
    "tipo": "prazo_rapido",
    "titulo": "Pago bem mais rápido que a fila: INSTITUTO VISÃO DO BEM"
+  },
+  "b6f11b8d1289": {
+   "primeiro_em": "2026-12-22",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 4 empenhos distintos a INSTITUTO PRO-ACAO ESPORTE E MEIO AMBIENTE (2026)"
+  },
+  "1c3d8042fb88": {
+   "primeiro_em": "2026-12-22",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 5 empenhos distintos a ASSOC.DE PAIS E AMIGOS DOS EXCEPC. STOS- APAE (2026)"
   }
  },
  "resolvidos": {
