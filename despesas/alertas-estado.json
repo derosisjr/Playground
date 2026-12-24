@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-23",
+ "atualizado_em": "2026-12-24",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -350,7 +350,7 @@
   "26c0ae8f57ed": {
    "primeiro_em": "2026-09-29",
    "tipo": "concentracao",
-   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 47% da função 08 - ASSISTÊNCIA SOCIAL"
+   "titulo": "Concentração: MUNICÍPIO DE SANTOS concentra 48% da função 08 - ASSISTÊNCIA SOCIAL"
   },
   "3b4695b55896": {
    "primeiro_em": "2026-09-29",
@@ -1410,7 +1410,7 @@
   "cfa8f182c2b5": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 11 empenhos distintos a NET TELECOM INFORMÁTICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 12 empenhos distintos a NET TELECOM INFORMÁTICA LTDA (2026)"
   },
   "d12c647671f3": {
    "primeiro_em": "2026-10-18",
@@ -1480,7 +1480,7 @@
   "523243bc5d5e": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 12 empenhos distintos a SOMA/SP PRODUTOS HOSPITALARES LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 13 empenhos distintos a SOMA/SP PRODUTOS HOSPITALARES LTDA (2026)"
   },
   "d475f0b3bd26": {
    "primeiro_em": "2026-10-18",
@@ -3160,7 +3160,7 @@
   "acc5326b99df": {
    "primeiro_em": "2026-10-20",
    "tipo": "concentracao",
-   "titulo": "Concentração: TERRACOM CONSTRUCOES LTDA concentra 92% da função 17 - SANEAMENTO"
+   "titulo": "Concentração: TERRACOM CONSTRUCOES LTDA concentra 93% da função 17 - SANEAMENTO"
   },
   "32d8a8a63c4e": {
    "primeiro_em": "2026-10-20",
@@ -3180,7 +3180,7 @@
   "5a2c1aa57f33": {
    "primeiro_em": "2026-10-20",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 18 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 19 empenhos distintos a COZINHA INDUSTRIAL SOBERANO EIRELI (2026)"
   },
   "3482bc2a75bf": {
    "primeiro_em": "2026-10-20",
@@ -3555,7 +3555,7 @@
   "62ef45fcd2b4": {
    "primeiro_em": "2026-12-15",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 4 empenhos distintos a CORTINAS JF DECORAÇOES E COMERCIO EM GERAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 5 empenhos distintos a CORTINAS JF DECORAÇOES E COMERCIO EM GERAL LTDA (2026)"
   },
   "328cac681c74": {
    "primeiro_em": "2026-12-15",
@@ -3600,7 +3600,7 @@
   "4eb4356a5567": {
    "primeiro_em": "2026-12-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 5 empenhos distintos a ILUMINAR PROJETOS CONSTRUCOES E INSTALACOES ELETRICAS EIRELI (2026)"
+   "titulo": "Triagem de fracionamento: 8 empenhos distintos a ILUMINAR PROJETOS CONSTRUCOES E INSTALACOES ELETRICAS EIRELI (2026)"
   },
   "0f14938d2d10": {
    "primeiro_em": "2026-12-18",

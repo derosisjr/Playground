@@ -1,6 +1,6 @@
 {
  "contratos": {
-  "cnpjs": 1802,
+  "cnpjs": 1804,
   "desde": 2019,
   "pf_omitidos": 2957,
   "por_ano": {
@@ -11,25 +11,25 @@
    "2023": 1207,
    "2024": 1525,
    "2025": 1988,
-   "2026": 554
+   "2026": 556
   },
   "sem_documento": 141,
-  "total": 6889
+  "total": 6891
  },
  "convenios_firmados": {
   "cnpjs": 259,
   "desde": 2025,
   "por_ano": {
    "2025": 399,
-   "2026": 391
+   "2026": 400
   }
  },
  "emendas": {
   "2025": {
-   "emendas": 13,
+   "emendas": 14,
    "por_origem": {
     "Estadual": 2,
-    "Federal": 11
+    "Federal": 12
    },
    "sem_autor": 7,
    "valor": 930000.0
@@ -38,11 +38,11 @@
    "emendas": 1526,
    "por_origem": {
     "Estadual": 1,
-    "Federal": 1,
-    "Municipal": 1524
+    "Federal": 2,
+    "Municipal": 1523
    },
    "sem_autor": 636,
-   "valor": 80567796.0
+   "valor": 80799796.0
   }
  },
  "ordem_cronologica": {
