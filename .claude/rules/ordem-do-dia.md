@@ -21,7 +21,11 @@ pauta_md.py (scraping+PDF→MD) → skill briefing-ordem-do-dia (MD→briefing.m
 
 - **`coleta.py`** — scraping da pauta + download/extração de PDFs (extraído do `index.py`;
   usado pelos dois caminhos). Com `dir_anexos`, PDF escaneado vai para disco (o agente lê
-  com Read); sem, vira base64 (caminho legado/API-OCR).
+  com Read); sem, vira base64 (caminho legado/API-OCR). O HTML é decodificado pelo charset
+  do cabeçalho HTTP (ISO-8859-1, lido como windows-1252): a página não tem `<meta charset>`, e o
+  palpite do BeautifulSoup trocava acentos e perdia o campo Discussão (cp1258 na pauta de
+  15/12/2026). Lê também a **Nova Ementa** (`novaEmenta`), que o `pauta_md.py` imprime abaixo da
+  ementa. Testes sem rede: `python -m pytest ordem-do-dia/tests -q` (fora do `testes.yml`).
 - **`pauta_md.py`** — pauta → um Markdown com front-matter, `## N. <título>` por item e
   anexos inline (`### DOCUMENTO ANEXO: ...`) ou referenciados (`> ANEXO ESCANEADO ...`).
   Saída em arquivo temporário — **não versionar dados**.

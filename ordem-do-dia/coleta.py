@@ -14,6 +14,7 @@ Sem IA e sem envio de e-mail aqui: só rede, parsing e PDF.
 """
 
 import base64
+import codecs
 import os
 import re
 import sys
@@ -60,17 +61,27 @@ def extrair_texto_pdf(dados: bytes) -> str | None:
 
 
 # ── Scraping ──────────────────────────────────────────────────────────────────
-def fetch_html(url: str) -> bytes:
+def fetch_html(url: str) -> str:
+    """HTML já decodificado pelo charset do cabeçalho HTTP.
+
+    A página não tem <meta charset>: com bytes, o BeautifulSoup adivinhava a
+    codificação e errava conforme o texto (cp1258 na pauta de 15/12/2026:
+    "Discussão" virou "Discussăo" e o campo sumiu em silêncio). O servidor
+    declara ISO-8859-1; como nos navegadores, lê-se como windows-1252, que
+    também cobre aspas e travessões (0x80–0x9F)."""
     resp = requests.get(url, headers=HEADERS, timeout=30)
     resp.raise_for_status()
-    return resp.content
+    charset = codecs.lookup(resp.encoding or "iso-8859-1").name
+    if charset in ("iso8859-1", "ascii"):
+        charset = "cp1252"
+    return resp.content.decode(charset, errors="replace")
 
 
 def get_sessao(sessao_id: str | None) -> dict:
     if sessao_id:
         return {"id": sessao_id, "nome": f"Sessão {sessao_id}"}
     html = fetch_html(IFRAME_URL)
-    soup = BeautifulSoup(html, "html.parser")  # BeautifulSoup detecta charset do meta
+    soup = BeautifulSoup(html, "html.parser")
     options = soup.select("#selSessao option")[1:]
     if not options:
         raise RuntimeError("Nenhuma sessão encontrada.")
@@ -160,6 +171,7 @@ def get_documentos(sessao_id: str, dir_anexos: str | None = None) -> list[dict]:
             "quorum": quorum,
             "autor": campos.get("Autor", ""),
             "ementa": campos.get("Ementa", ""),
+            "novaEmenta": campos.get("Nova Ementa", ""),
             "historico": campos.get("Histórico", ""),
             "discussao": campos.get("Discussão", ""),
             "pdfs": pdfs,
