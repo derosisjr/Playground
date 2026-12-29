@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-24",
+ "atualizado_em": "2026-12-29",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1755,7 +1755,7 @@
   "9f440cdd3b63": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 32 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
+   "titulo": "Triagem de fracionamento: 33 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
   },
   "aa9d2ecabe56": {
    "primeiro_em": "2026-10-18",
@@ -2325,7 +2325,7 @@
   "71a459ee2036": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 54 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
+   "titulo": "Triagem de fracionamento: 55 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
   },
   "923df45b9c79": {
    "primeiro_em": "2026-09-29",
@@ -2715,7 +2715,7 @@
   "f1d1b63e466d": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 135 empenhos distintos a GYSELE GOMES DE CARVALHO MURARO (2026)"
+   "titulo": "Triagem de fracionamento: 136 empenhos distintos a GYSELE GOMES DE CARVALHO MURARO (2026)"
   },
   "f30f9bc4ae28": {
    "primeiro_em": "2026-10-18",
@@ -3190,7 +3190,7 @@
   "d6fbaf867da4": {
    "primeiro_em": "2026-10-20",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 34 empenhos distintos a ROSA MARIA DOS PASSOS (2026)"
+   "titulo": "Triagem de fracionamento: 36 empenhos distintos a ROSA MARIA DOS PASSOS (2026)"
   },
   "4775fb37f46c": {
    "primeiro_em": "2026-10-20",
@@ -3456,11 +3456,6 @@
    "primeiro_em": "2026-12-03",
    "tipo": "fracionamento",
    "titulo": "Triagem de fracionamento: 7 empenhos distintos a TETRA FARM INDUSTRIA E COMERCIO DE MATERIAL HOSPITALAR LTDA (2026)"
-  },
-  "43d4cb149888": {
-   "primeiro_em": "2026-12-03",
-   "tipo": "pago_acima_liquidado",
-   "titulo": "Pago acima do liquidado: MARCELO M.MONTEIRO PNEUMOLOGIA CLINICA MEDICA"
   },
   "da2d09f98f40": {
    "primeiro_em": "2026-12-04",
@@ -3827,10 +3822,10 @@
    "resolvido_em": "2026-10-21"
   },
   "43d4cb149888": {
-   "primeiro_em": "2026-10-29",
+   "primeiro_em": "2026-12-03",
    "tipo": "pago_acima_liquidado",
    "titulo": "Pago acima do liquidado: MARCELO M.MONTEIRO PNEUMOLOGIA CLINICA MEDICA",
-   "resolvido_em": "2026-11-25"
+   "resolvido_em": "2026-12-29"
   },
   "b28a1ff6c9af": {
    "primeiro_em": "2026-09-29",
