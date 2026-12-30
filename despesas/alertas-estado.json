@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-29",
+ "atualizado_em": "2026-12-30",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1815,7 +1815,7 @@
   "68c6b68eec79": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 22 empenhos distintos a CAVALCANTE & TAVARES COPIAS LTDA ME (2026)"
+   "titulo": "Triagem de fracionamento: 21 empenhos distintos a CAVALCANTE & TAVARES COPIAS LTDA ME (2026)"
   },
   "f467fdc48396": {
    "primeiro_em": "2026-10-18",
@@ -1905,7 +1905,7 @@
   "1b46225d3cfe": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 93 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 94 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
   },
   "da704b6c18a3": {
    "primeiro_em": "2026-10-18",
@@ -1945,7 +1945,7 @@
   "703b7e8c49e3": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 75 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 76 empenhos distintos a TALKER REPRESENTACAO COMERCIAL LTDA (2026)"
   },
   "c78b573787cf": {
    "primeiro_em": "2026-10-18",
@@ -1975,7 +1975,7 @@
   "d21b89484db6": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 20 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 24 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
   },
   "5047417ecf89": {
    "primeiro_em": "2026-10-18",
@@ -2155,7 +2155,7 @@
   "c671da6d1ddb": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 28 empenhos distintos a ZAION SOLUCOES & TECNOLOGIA EM INFORMATICA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 29 empenhos distintos a ZAION SOLUCOES & TECNOLOGIA EM INFORMATICA LTDA (2026)"
   },
   "69aadeffbd5a": {
    "primeiro_em": "2026-10-18",
@@ -2340,7 +2340,7 @@
   "5ddfc728d188": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 53 empenhos distintos a IDS SERVIÇOS E SOLUÇÕES LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 54 empenhos distintos a IDS SERVIÇOS E SOLUÇÕES LTDA (2026)"
   },
   "d6a6b87ccec9": {
    "primeiro_em": "2026-10-18",
@@ -3255,7 +3255,7 @@
   "5c2591bc3792": {
    "primeiro_em": "2026-10-28",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 56 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 57 empenhos distintos a MULTI AMBIENTAL SERVICOS E MAO DE OBRA LTDA (2026)"
   },
   "4f7911e4cfb0": {
    "primeiro_em": "2026-10-29",
@@ -3440,7 +3440,7 @@
   "89950230d1cc": {
    "primeiro_em": "2026-12-02",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 10 empenhos distintos a PAULA DE MOURA VILLAÇA PAIXÃO (2026, CAIXA DE ASSIST. AO SERV.PÚBL. MUNIC. DE SANTOS)"
+   "titulo": "Triagem de fracionamento: 11 empenhos distintos a PAULA DE MOURA VILLAÇA PAIXÃO (2026, CAIXA DE ASSIST. AO SERV.PÚBL. MUNIC. DE SANTOS)"
   },
   "fba4cd5654a5": {
    "primeiro_em": "2026-12-02",
