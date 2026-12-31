@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-30",
+ "atualizado_em": "2026-12-31",
  "alertas": {
   "00f99d373d16": {
    "primeiro_em": "2026-09-29",
@@ -1630,7 +1630,7 @@
   "e37b2daad4b5": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 94 empenhos distintos a FRONT ESTRUTURAS LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 95 empenhos distintos a FRONT ESTRUTURAS LTDA (2026)"
   },
   "9c0369e614a8": {
    "primeiro_em": "2026-10-18",
@@ -1745,7 +1745,7 @@
   "d1c15386b6a4": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 52 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
+   "titulo": "Triagem de fracionamento: 53 empenhos distintos a CAPE FEIRAS E EVENTOS EIRELI EPP (2026)"
   },
   "6fde14213ce7": {
    "primeiro_em": "2026-10-18",
@@ -1975,7 +1975,7 @@
   "d21b89484db6": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 24 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 29 empenhos distintos a DIAS CONSULTORIA LTDA (2026)"
   },
   "5047417ecf89": {
    "primeiro_em": "2026-10-18",
@@ -2325,7 +2325,7 @@
   "71a459ee2036": {
    "primeiro_em": "2026-10-18",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 55 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
+   "titulo": "Triagem de fracionamento: 54 empenhos distintos a ASSOCIAÇÃO FUNDO DE INCENTIVO A PESQUISA - AFIP (2026)"
   },
   "923df45b9c79": {
    "primeiro_em": "2026-09-29",
@@ -2450,7 +2450,7 @@
   "3eb4e7ad2bbf": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 122 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 124 empenhos distintos a COMERCIAL BRISMAR LTDA (2026)"
   },
   "3eb5cb193ad7": {
    "primeiro_em": "2026-09-29",
@@ -2490,7 +2490,7 @@
   "feb46fd31c00": {
    "primeiro_em": "2026-09-29",
    "tipo": "fracionamento",
-   "titulo": "Triagem de fracionamento: 165 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
+   "titulo": "Triagem de fracionamento: 167 empenhos distintos a ADVENTUM COMERCIAL LTDA (2026)"
   },
   "19c69c9d752c": {
    "primeiro_em": "2026-09-29",
@@ -3472,11 +3472,6 @@
    "tipo": "fracionamento",
    "titulo": "Triagem de fracionamento: 19 empenhos distintos a NQT Hospitalar LTDA (2026)"
   },
-  "b2f3d2daf535": {
-   "primeiro_em": "2026-12-08",
-   "tipo": "pago_acima_liquidado",
-   "titulo": "Pago acima do liquidado: CASA DO PARAPLEGICO DE SANTOS"
-  },
   "d3d8ddedb3bc": {
    "primeiro_em": "2026-12-12",
    "tipo": "fracionamento",
@@ -3636,6 +3631,31 @@
    "primeiro_em": "2026-12-23",
    "tipo": "fracionamento",
    "titulo": "Triagem de fracionamento: 18 empenhos distintos a MEGA VENDAS LTDA (2026)"
+  },
+  "532df271434f": {
+   "primeiro_em": "2026-12-31",
+   "tipo": "favorecido_recorrente",
+   "titulo": "Grande recebedor recorrente: ASSOCIAÇÃO HOSPITALAR CASA DE SAÚDE DE SANTOS"
+  },
+  "ef7d745bfe25": {
+   "primeiro_em": "2026-12-31",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 4 empenhos distintos a BETANIAMED COMERCIAL EIRELI EPP (2026)"
+  },
+  "8a468ae4917b": {
+   "primeiro_em": "2026-12-31",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 6 empenhos distintos a KLM LTDA (2026)"
+  },
+  "dc5da4b46686": {
+   "primeiro_em": "2026-12-31",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 21 empenhos distintos a G.I.S COMERCIAL SANTANA LTDA ME (2026)"
+  },
+  "fa471920979b": {
+   "primeiro_em": "2026-12-31",
+   "tipo": "fracionamento",
+   "titulo": "Triagem de fracionamento: 75 empenhos distintos a POSITIVO TECNOLOGIA S.A. (2026)"
   }
  },
  "resolvidos": {
@@ -3864,10 +3884,10 @@
    "resolvido_em": "2026-11-03"
   },
   "b2f3d2daf535": {
-   "primeiro_em": "2026-11-11",
+   "primeiro_em": "2026-12-08",
    "tipo": "pago_acima_liquidado",
    "titulo": "Pago acima do liquidado: CASA DO PARAPLEGICO DE SANTOS",
-   "resolvido_em": "2026-11-14"
+   "resolvido_em": "2026-12-31"
   },
   "bb7c0ded1448": {
    "primeiro_em": "2026-09-29",
