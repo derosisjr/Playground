@@ -11,7 +11,8 @@
    "2023": 1207,
    "2024": 1525,
    "2025": 1988,
-   "2026": 560
+   "2026": 560,
+   "2027": 0
   },
   "sem_documento": 141,
   "total": 6895
@@ -26,33 +27,40 @@
  },
  "emendas": {
   "2025": {
-   "emendas": 13,
+   "emendas": 16,
    "por_origem": {
     "Estadual": 2,
-    "Federal": 11
+    "Federal": 14
    },
-   "sem_autor": 7,
+   "sem_autor": 9,
    "valor": 930000.0
   },
   "2026": {
-   "emendas": 1522,
+   "emendas": 1526,
    "por_origem": {
     "Estadual": 1,
     "Federal": 2,
-    "Municipal": 1519
+    "Municipal": 1523
    },
-   "sem_autor": 633,
-   "valor": 80539276.0
+   "sem_autor": 630,
+   "valor": 81019796.0
+  },
+  "2027": {
+   "emendas": 0,
+   "por_origem": {},
+   "sem_autor": 0,
+   "valor": 0
   }
  },
  "ordem_cronologica": {
-  "desde": "2026-10-30",
+  "desde": "2027-01-01",
   "pagina": "https://santos-sp.portaltp.com.br/consultas/despesas/ordemCronologicaGpi.aspx",
   "pagina_conferida_em": "2026-10-30",
   "registros": {
    "2024": 0,
    "2025": 0,
-   "2026": 0
+   "2026": 0,
+   "2027": 0
   }
  },
  "versao": 1
